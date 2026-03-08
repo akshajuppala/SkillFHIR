@@ -1,0 +1,5 @@
+.DS_Store
+.skillsbench/
+**/.venv/
+FHIR-AgentBench/data/mimic_iv_unprocessed.sqlite
+FHIR-AgentBench/data/mimic_iv_unprocessed_raw.sqlite

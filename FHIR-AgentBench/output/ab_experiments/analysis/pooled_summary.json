@@ -1,0 +1,13 @@
+{
+  "n_pairs_total": 300,
+  "with_accuracy": 0.79,
+  "without_accuracy": 0.7633333333333333,
+  "delta_accuracy": 0.02666666666666667,
+  "delta_ci_low": -0.0033333333333333335,
+  "delta_ci_high": 0.06,
+  "with_only_correct": 16,
+  "without_only_correct": 8,
+  "both_correct": 221,
+  "both_wrong": 55,
+  "mcnemar_pvalue": 0.15158963203430176
+}

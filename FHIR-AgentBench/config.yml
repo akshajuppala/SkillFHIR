@@ -1,0 +1,8 @@
+OPENAI_API_KEY: "your-api-key"
+GEMINI_API_KEY: "your-api-key"
+ANTHROPIC_API_KEY: "your-api-key"
+FHIR_CONFIG:
+   PROJECT_ID: "project-79c68820-36f2-4b4a-a8c"
+   LOCATION: "us-west1"
+   DATASET_ID: "FHIR-AgentBench"
+   STORE_ID: "FHIR-AgentBench"

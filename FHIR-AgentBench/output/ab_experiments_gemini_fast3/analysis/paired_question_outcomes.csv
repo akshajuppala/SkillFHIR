@@ -1,0 +1,154 @@
+run_id,question_id,question,with_correct,without_correct,with_answer,without_answer,true_answer
+2026-03-07_17-55-37_run01,0565efc9f6e08966694b0d93,How many times did patient 10001217 go to the hospital?,1,1,2,Patient 10001217 went to the hospital 2 times.,[[2]]
+2026-03-07_17-55-37_run01,06b1eef22357320dc0f8a64a,"For the first time, what was the medication that patient 10026255 was prescribed during the first hospital encounter via the ih route?",1,1,Albuterol Inhaler; Albuterol 0.083% Neb Soln,The first medication prescribed to patient 10026255 via the IH route during the first hospital encounter was Albuterol Inhaler.,"[['Albuterol 0.083% Neb Soln']
+ ['Albuterol Inhaler']]"
+2026-03-07_17-55-37_run01,098b1301820b7d581a339d0f,What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?,1,1,I cannot find this information in the provided data. The medication referenced in the MedicationRequest is not the same as the medication provided.,"I cannot find the requested information. The provided MedicationRequest resource does not contain information about the medication prescribed or the time it was prescribed. However, there is a record of a medication being prescribed via IV drip on 2133-12-18T17:26:40-05:00.",[['2133-12-18 18:00:00']]
+2026-03-07_17-55-37_run01,1dffdf5fe800e0b9a0dcf1b3,Has patient 10005866 been in the hospital?,1,1,Yes,"Yes, patient 10005866 has been in the hospital.",[[1]]
+2026-03-07_17-55-37_run01,1f40a273d375689f569acb2e,What culture was patient 10016742 last tested during their first hospital visit?,1,0,I cannot find the information about the patient's first hospital visit in the provided data.,The patient's culture was last tested on 2178-07-08T14:40:00-04:00 during their first hospital visit. The culture tested was 'C. difficile PCR'.,[['STOOL']]
+2026-03-07_17-55-37_run01,233eeb75a432587011a6b1bc,Has patient 10024043 entered the hospital?,1,1,Yes,"Yes, patient 10024043 has entered the hospital. The encounters show the patient was admitted to the emergency room.",[[1]]
+2026-03-07_17-55-37_run01,259109556cec2005a9ea3db8,What specimen test was first given to patient 10038999?,0,0,ACID FAST CULTURE; FUNGAL CULTURE; Enterovirus Culture; CYTOMEGALOVIRUS EARLY ANTIGEN TEST (SHELL VIAL METHOD); ANAEROBIC CULTURE; VIRAL CULTURE: R/O CYTOMEGALOVIRUS; FLUID CULTURE; ACID FAST SMEAR; GRAM STAIN; Fluid Culture in Bottles,"The first specimen test given to patient 10038999 was on 2131-05-22T22:06:00-04:00. The specimen tests given on that date were:
+- ACID FAST CULTURE
+- FUNGAL CULTURE
+- Enterovirus Culture
+- CYTOMEGALOVIRUS EARLY ANTIGEN TEST (SHELL VIAL METHOD)
+- ANAEROBIC CULTURE
+- VIRAL CULTURE: R/O CYTOMEGALOVIRUS
+- FLUID CULTURE
+- ACID FAST SMEAR
+- GRAM STAIN
+- Fluid Culture in Bottles","[['FLUID,OTHER']
+ ['FLUID RECEIVED IN BLOOD CULTURE BOTTLES']]"
+2026-03-07_17-55-37_run01,2d7404fcfff0b855a4fb2fe9,What was the name of the specimen test that patient 10011398 got the first on their last hospital visit?,1,1,MRSA SCREEN,The name of the specimen test that patient 10011398 got first on their last hospital visit was MRSA SCREEN.,[['MRSA SCREEN']]
+2026-03-07_17-55-37_run01,2e302933ba1ba62f25b09b46,Calculate the number of distinct drugs prescribed to patient 10022880 since 19 months ago.,0,0,7,"The current time is 2177-12-31 23:59:00. 19 months ago would be approximately 2176-05-31.
+The following distinct medications were prescribed to patient 10022880 (Patient ID: 13df78e7-150e-5eb7-be5f-5f62b2baee87) since 2176-05-31:
+- Medication/b111e720-0284-5dbe-851a-be4c0baa6371
+- Medication/545f9140-758c-5de9-8313-97977d4ca86c
+- Medication/57827b55-d4a8-534b-979f-39da08b0d814
+- Medication/24396b75-a5f9-55a7-b111-b44960887870
+- Medication/5da13a59-7be4-5a72-b3a9-811a7074cddd
+- Medication/054b761b-65e7-5671-9b53-fe2696d8f237
+- Medication/c11f3a27-6605-557f-81a0-5fef83ef3573
+- Medication/752c2f8a-4713-516a-b2f6-c42e403b0a95
+- Medication/79f3fb3a-d495-5d33-b090-c57ae61c84d8
+
+Therefore, the number of distinct drugs prescribed is 9.",[[31]]
+2026-03-07_17-55-37_run01,2e778bf667b5fbe90f44ef33,"Has patient 10040025 been prescribed with the medication clonidine patch 0.2 mg/24 hr, avapro, or spironolactone?",1,1,Yes,"Yes, patient 10040025 has been prescribed clonidine patch 0.2 mg/24 hr, avapro, and spironolactone.",[[1]]
+2026-03-07_17-55-37_run01,402ffae6336ceeb14052f50e,Was patient 10018328 diagnosed with anything in the first hospital visit?,1,1,Yes,"Yes, patient 10018328 was diagnosed with the following conditions during the first hospital visit: Personal history of malignant neoplasm of breast, Supermarket, store or market as the place of occurrence of the external cause, Fall on same level, unspecified, initial encounter, Essential (primary) hypertension, Cerebral aneurysm, nonruptured, Insomnia, unspecified, Urinary tract infection, site not specified, Pure hypercholesterolemia, Syncope and collapse, Multiple fractures of ribs, left side, initial encounter for closed fracture, Collapsed vertebra, not elsewhere classified, thoracic region, initial encounter for fracture, and Hypokalemia.",[[1]]
+2026-03-07_17-55-37_run01,42a6e5d9d3862cee91a004d2,What was patient 10027602's last prescribed time for bisacodyl during this month?,1,1,2201-12-11T20:15:47-05:00,2201-12-11T20:15:47-05:00,[['2201-12-11 21:00:00']]
+2026-03-07_17-55-37_run01,4b57287bb27a24b3ea3db358,Is it patient 10008454's systolic blood pressure last measured on the first icu visit less than second to last measured on the first icu visit?,1,1,Yes,"The last systolic blood pressure measured on the first ICU visit is 114 mmHg at 2110-12-04T12:04:00-05:00.
+The second to last systolic blood pressure measured on the first ICU visit is 126 mmHg at 2110-12-04T11:00:00-05:00.
+
+114 mmHg < 126 mmHg, so yes, the last measured systolic blood pressure is less than the second to last.",[[1]]
+2026-03-07_17-55-37_run01,546a49550415320fbb9316ad,What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?,1,1,2154-05-02T16:09:21-04:00,2154-05-02T16:09:21-04:00,[['2154-05-02 17:00:00']]
+2026-03-07_17-55-37_run01,56ca21bbb266b349bca3f6e5,When did since 05/2180 patient 10000032 receive a microbiology test for the first time?,1,1,2180-05-07T00:10:00-04:00,2180-05-07T00:10:00-04:00,[['2180-05-07 00:10:00']]
+2026-03-07_17-55-37_run01,576e916cf4beca47606878ba,When did patient 10016742 during the last hospital visit receive the pt test for the last time?,1,1,2178-07-25T03:04:00-04:00,2178-07-25T03:04:00-04:00,[['2178-07-25 03:04:00']]
+2026-03-07_17-55-37_run01,5c0ef35bdd581b7068ef254e,"What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?",1,1,"I cannot find this information in the provided data. The minimum potassium, whole blood value in 11/2111 is not available.","I cannot answer the question because the minimum potassium, whole blood value is not available in the provided data. However, the last time in 11/2111 patient 10006053 had a potassium, whole blood value was 2111-11-14T05:00:00-05:00.",[['2111-11-14 05:00:00']]
+2026-03-07_17-55-37_run01,83ee51e6e7fdc992ab579780,What was the drug prescribed to patient 10027602 for the last time via the pr route?,1,1,Bisacodyl,Bisacodyl was prescribed to patient 10027602 for the last time via the pr route.,[['Bisacodyl']]
+2026-03-07_17-55-37_run01,883c4d0f0f9708f99cf278d8,"What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?",1,1,15.2,"The last value of Calcium, Urine in 12/this year for patient 10021487 was 15.2 mg/dL on 2116-12-17.",[[15.2]]
+2026-03-07_17-55-37_run01,8a93df214af665f8defd91d1,What was the change in systolic blood pressure in patient 10037975 second measured on the first icu visit compared to the first value measured on the first icu visit?,1,1,-25,"The first systolic blood pressure value is 130 mmHg at 2185-01-17T21:09:00-05:00.
+The second systolic blood pressure value is 105 mmHg at 2185-01-17T22:00:00-05:00.
+The change in systolic blood pressure is -25 mmHg.",[[-25.]]
+2026-03-07_17-55-37_run01,941095e5c2a9df6746e4a383,What is the difference in patient 10001725's spo2 last measured on the first icu visit compared to the second to last value measured on the first icu visit?,1,1,97 - 98 = -1,The first SpO2 value measured on the first ICU visit (Encounter/5b30c499-1078-550d-a221-ba9053daf599) was 98% at 2110-04-12T21:00:00-04:00. The last SpO2 value measured on the first ICU visit was 97% at 2110-04-12T22:00:00-04:00. The difference between the first and last value is 1%.,[[-1.]]
+2026-03-07_17-55-37_run01,a0d612dc021f06119cd82641,"When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?",1,1,2116-12-12T12:00:00-05:00,The first time patient 10021487 had the maximum mean blood pressure this month/12 was 2116-12-12T12:00:00-05:00. The mean blood pressure was 98 mmHg.,[['2116-12-12 12:00:00']]
+2026-03-07_17-55-37_run01,ae413e6191c531e7f585a405,Has patient 10021312 been provided any medications since 2113?,1,1,Yes,"Yes, patient e7e213ac-81c0-5c7f-8d57-81519132353e has been provided medications since 2113. Examples include:
+- authoredOn: 2113-09-12T17:06:41-04:00, medicationReference: Medication/b2334568-e989-5f6a-89ce-cf490ba12180
+- authoredOn: 2113-08-16T01:35:28-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-14T16:01:29-04:00, medicationReference: Medication/d0e2f400-3169-5791-99df-a723078b70c8
+- authoredOn: 2113-09-14T16:25:08-04:00, medicationReference: Medication/df29307b-9ab1-51c3-a9b5-73b7d8eb153b
+- authoredOn: 2113-09-12T15:22:10-04:00, medicationReference: Medication/ededffb2-16a3-5a9b-aef7-6ebe82969404
+- authoredOn: 2113-09-13T08:10:47-04:00, medicationReference: Medication/0c709e19-555e-59c2-8709-160d92f3616a
+- authoredOn: 2113-09-15T23:22:45-04:00, medicationReference: Medication/56426da6-27f4-54d4-9825-66883552b71f
+- authoredOn: 2113-09-19T13:27:54-04:00, medicationReference: Medication/b111e720-0284-5dbe-851a-be4c0baa6371
+- authoredOn: 2113-08-17T20:38:10-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-16T08:49:13-04:00, medicationReference: Medication/5d65b9b6-1b5c-5472-9186-70f8a20a4532
+- authoredOn: 2113-09-15T21:33:09-04:00, medicationReference: Medication/81170494-4c3c-5777-96cc-0eb0b70c0ca4
+- authoredOn: 2113-08-16T17:50:06-04:00, medicationReference: Medication/5a321a1b-59f3-5f96-8911-6bd3787174ee
+- authoredOn: 2113-09-12T20:49:33-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-13T08:11:15-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-12T15:21:37-04:00, medicationReference: Medication/727b594d-c439-5953-9a9a-8181ae41ed4e
+",[[1]]
+2026-03-07_17-55-37_run01,b20d40188481222bfbb9b02f,What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?,1,1,2166-08-21T23:09:00-04:00,The first time patient 10014078 was admitted into a hospital via emergency room was 2166-08-21T23:09:00-04:00.,[['2166-08-21 23:09:00']]
+2026-03-07_17-55-37_run01,c2a42482b7f7bf97e37b7a73,Has patient 10018328 visited the hospital for admission since 1 year ago?,1,1,Yes,"Yes, patient 10018328 has visited the hospital for admission since 1 year ago. The encounters occurred between 2154-02-05 and 2154-05-03.",[[1]]
+2026-03-07_17-55-37_run01,dcfe3d31d256b6f0069568e5,"When, since 02/2142, was the first time patient 10027445 was prescribed a medication via the nu route?",1,1,2142-08-30T23:38:04-04:00,2142-08-30T23:38:04-04:00,[['2142-08-31 00:00:00']]
+2026-03-07_17-55-37_run01,dd2de211b42f9be113f51d60,What is patient 10020944's sex?,1,1,male,"gender: male
+extension.valueCode: M",[['M']]
+2026-03-07_17-55-37_run01,df5a3dc1bac62f8679a50e44,Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?,1,1,"I cannot find the information about the first hospital visit. Therefore, I cannot answer the question.",I cannot determine if the % hemoglobin a1c value measured last on the first hospital visit is greater than the value first measured on the first hospital visit. The provided data only contains one measurement: 10.9% on 2137-06-19T19:15:00-04:00 during the encounter Encounter/58eccf5b-33fa-54f7-8cf6-0333aa47cea9.,[[0]]
+2026-03-07_17-55-37_run01,e1b0ecc193437991940016e6,"Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?",1,1,Yes,"Yes, patient 42f0ed8f-d744-5edb-a05d-8e011c1fbd64 has been prescribed glipizide xl, 0.9% sodium chloride, and insulin human regular.",[[1]]
+2026-03-07_17-55-37_run01,f59622e4ac592f700d2dbc87,Have any procedures been performed on patient 10005817 since 2132?,1,1,Yes,"Yes, the following procedures have been performed on patient 10005817 since 2132: 2132-12-15T00:00:00-05:00, 2132-12-15T00:00:00-05:00 and 2132-12-15T00:00:00-05:00.",[[1]]
+2026-03-07_17-55-37_run02,0565efc9f6e08966694b0d93,How many times did patient 10001217 go to the hospital?,1,1,2,Patient 10001217 went to the hospital 2 times.,[[2]]
+2026-03-07_17-55-37_run02,06b1eef22357320dc0f8a64a,"For the first time, what was the medication that patient 10026255 was prescribed during the first hospital encounter via the ih route?",1,1,Albuterol Inhaler; Albuterol 0.083% Neb Soln,The first medication prescribed to patient 9111ccb1-fc93-5599-ab7d-35f1e61d4214 during the first hospital encounter via the IH route was Albuterol Inhaler and Albuterol 0.083% Neb Soln.,"[['Albuterol 0.083% Neb Soln']
+ ['Albuterol Inhaler']]"
+2026-03-07_17-55-37_run02,098b1301820b7d581a339d0f,What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?,1,1,I cannot find this information in the provided data. The medication referenced in the MedicationRequest is not the same as the medication provided.,"I cannot find the requested information. The provided MedicationRequest resource does not contain information about the medication prescribed or the time it was prescribed. However, there is a record of a medication being prescribed via IV drip on 2133-12-18T17:26:40-05:00.",[['2133-12-18 18:00:00']]
+2026-03-07_17-55-37_run02,1dffdf5fe800e0b9a0dcf1b3,Has patient 10005866 been in the hospital?,1,1,Yes,"Yes, patient 10005866 has been in the hospital.",[[1]]
+2026-03-07_17-55-37_run02,1f40a273d375689f569acb2e,What culture was patient 10016742 last tested during their first hospital visit?,1,0,I cannot find the information about the patient's first hospital visit in the provided data.,The patient's culture was last tested on 2178-07-08T14:40:00-04:00 during their first hospital visit. The culture tested was 'C. difficile PCR'.,[['STOOL']]
+2026-03-07_17-55-37_run02,233eeb75a432587011a6b1bc,Has patient 10024043 entered the hospital?,1,1,Yes,"Yes, patient 10024043 has entered the hospital. The encounters show the patient was admitted from the EMERGENCY ROOM.",[[1]]
+2026-03-07_17-55-37_run02,259109556cec2005a9ea3db8,What specimen test was first given to patient 10038999?,0,0,ACID FAST CULTURE; FUNGAL CULTURE; Enterovirus Culture; CYTOMEGALOVIRUS EARLY ANTIGEN TEST (SHELL VIAL METHOD); ANAEROBIC CULTURE; VIRAL CULTURE: R/O CYTOMEGALOVIRUS; FLUID CULTURE; ACID FAST SMEAR; GRAM STAIN; Fluid Culture in Bottles,"The first specimen test given to patient 10038999 was on 2131-05-22T22:06:00-04:00. The specimen tests given on that date were:
+- ACID FAST CULTURE
+- FUNGAL CULTURE
+- Enterovirus Culture
+- CYTOMEGALOVIRUS EARLY ANTIGEN TEST (SHELL VIAL METHOD)
+- ANAEROBIC CULTURE
+- VIRAL CULTURE: R/O CYTOMEGALOVIRUS
+- FLUID CULTURE
+- ACID FAST SMEAR
+- GRAM STAIN
+- Fluid Culture in Bottles","[['FLUID,OTHER']
+ ['FLUID RECEIVED IN BLOOD CULTURE BOTTLES']]"
+2026-03-07_17-55-37_run02,2d7404fcfff0b855a4fb2fe9,What was the name of the specimen test that patient 10011398 got the first on their last hospital visit?,1,1,MRSA SCREEN,The name of the specimen test that patient 10011398 got first on their last hospital visit was MRSA SCREEN.,[['MRSA SCREEN']]
+2026-03-07_17-55-37_run02,2e302933ba1ba62f25b09b46,Calculate the number of distinct drugs prescribed to patient 10022880 since 19 months ago.,0,0,7,"The current time is 2177-12-31 23:59:00. 19 months ago would be approximately 2176-05-31.
+The following distinct medications were prescribed to patient 13df78e7-150e-5eb7-be5f-5f62b2baee87 since 2176-05-31:
+- Medication/b111e720-0284-5dbe-851a-be4c0baa6371
+- Medication/545f9140-758c-5de9-8313-97977d4ca86c
+- Medication/57827b55-d4a8-534b-979f-39da08b0d814
+- Medication/24396b75-a5f9-55a7-b111-b44960887870
+- Medication/5da13a59-7be4-5a72-b3a9-811a7074cddd
+- Medication/054b761b-65e7-5671-9b53-fe2696d8f237
+- Medication/c11f3a27-6605-557f-81a0-5fef83ef3573
+- Medication/752c2f8a-4713-516a-b2f6-c42e403b0a95
+- Medication/79f3fb3a-d495-5d33-b090-c57ae61c84d8
+There are 9 distinct drugs.",[[31]]
+2026-03-07_17-55-37_run02,2e778bf667b5fbe90f44ef33,"Has patient 10040025 been prescribed with the medication clonidine patch 0.2 mg/24 hr, avapro, or spironolactone?",1,1,Yes,"Yes, patient 10040025 has been prescribed clonidine patch 0.2 mg/24 hr, avapro, and spironolactone.",[[1]]
+2026-03-07_17-55-37_run02,402ffae6336ceeb14052f50e,Was patient 10018328 diagnosed with anything in the first hospital visit?,1,1,Yes,"Yes, patient 10018328 was diagnosed with the following conditions during the first hospital visit: Personal history of malignant neoplasm of breast, Supermarket, store or market as the place of occurrence of the external cause, Fall on same level, unspecified, initial encounter, Essential (primary) hypertension, Cerebral aneurysm, nonruptured, Insomnia, unspecified, Urinary tract infection, site not specified, Pure hypercholesterolemia, Syncope and collapse, Multiple fractures of ribs, left side, initial encounter for closed fracture, Collapsed vertebra, not elsewhere classified, thoracic region, initial encounter for fracture, and Hypokalemia.",[[1]]
+2026-03-07_17-55-37_run02,42a6e5d9d3862cee91a004d2,What was patient 10027602's last prescribed time for bisacodyl during this month?,1,1,2201-12-11T20:15:47-05:00,2201-12-11T20:15:47-05:00,[['2201-12-11 21:00:00']]
+2026-03-07_17-55-37_run02,4b57287bb27a24b3ea3db358,Is it patient 10008454's systolic blood pressure last measured on the first icu visit less than second to last measured on the first icu visit?,1,1,Yes,"The last systolic blood pressure measured on the first ICU visit is 114 mmHg (measured at 2110-12-04T12:04:00-05:00).
+The second to last systolic blood pressure measured on the first ICU visit is 126 mmHg (measured at 2110-12-04T11:00:00-05:00).
+
+114 is less than 126.
+
+Answer: Yes",[[1]]
+2026-03-07_17-55-37_run02,546a49550415320fbb9316ad,What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?,1,1,2154-05-02T16:09:21-04:00,2154-05-02T16:09:21-04:00,[['2154-05-02 17:00:00']]
+2026-03-07_17-55-37_run02,56ca21bbb266b349bca3f6e5,When did since 05/2180 patient 10000032 receive a microbiology test for the first time?,1,1,2180-05-07T00:10:00-04:00,2180-05-07T00:10:00-04:00,[['2180-05-07 00:10:00']]
+2026-03-07_17-55-37_run02,576e916cf4beca47606878ba,When did patient 10016742 during the last hospital visit receive the pt test for the last time?,1,1,2178-07-25T03:04:00-04:00,2178-07-25T03:04:00-04:00,[['2178-07-25 03:04:00']]
+2026-03-07_17-55-37_run02,5c0ef35bdd581b7068ef254e,"What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?",1,1,"I cannot find this information in the provided data. The minimum potassium, whole blood value in 11/2111 is not available.","I cannot answer the question because the minimum potassium, whole blood value is not available in the provided data. However, the last time patient 10006053 had a potassium, whole blood value was 2111-11-14T05:00:00-05:00.",[['2111-11-14 05:00:00']]
+2026-03-07_17-55-37_run02,83ee51e6e7fdc992ab579780,What was the drug prescribed to patient 10027602 for the last time via the pr route?,1,1,Bisacodyl,Bisacodyl was prescribed to patient 10027602 for the last time via the pr route.,[['Bisacodyl']]
+2026-03-07_17-55-37_run02,883c4d0f0f9708f99cf278d8,"What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?",1,1,15.2,"The last value of Calcium, Urine in 12/this year for patient 10021487 was 15.2 mg/dL on 2116-12-17.",[[15.2]]
+2026-03-07_17-55-37_run02,8a93df214af665f8defd91d1,What was the change in systolic blood pressure in patient 10037975 second measured on the first icu visit compared to the first value measured on the first icu visit?,1,1,-25,"The first systolic blood pressure value is 130 mmHg at 2185-01-17T21:09:00-05:00.
+The second systolic blood pressure value is 105 mmHg at 2185-01-17T22:00:00-05:00.
+The change in systolic blood pressure is -25 mmHg.",[[-25.]]
+2026-03-07_17-55-37_run02,941095e5c2a9df6746e4a383,What is the difference in patient 10001725's spo2 last measured on the first icu visit compared to the second to last value measured on the first icu visit?,1,1,97 - 98 = -1,The first SpO2 value measured on the first ICU visit (Encounter/5b30c499-1078-550d-a221-ba9053daf599) was 98% at 2110-04-12T21:00:00-04:00. The last SpO2 value measured on the first ICU visit was 97% at 2110-04-12T22:00:00-04:00. The difference between the first and last value is 1%.,[[-1.]]
+2026-03-07_17-55-37_run02,a0d612dc021f06119cd82641,"When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?",1,1,2116-12-12T12:00:00-05:00,The first time patient 10021487 had the maximum mean blood pressure this month/12 was 2116-12-12T12:00:00-05:00.,[['2116-12-12 12:00:00']]
+2026-03-07_17-55-37_run02,ae413e6191c531e7f585a405,Has patient 10021312 been provided any medications since 2113?,1,1,Yes,"Yes, patient e7e213ac-81c0-5c7f-8d57-81519132353e has been provided medications since 2113. Examples include:
+
+- authoredOn: 2113-09-12T17:06:41-04:00, medicationReference: Medication/b2334568-e989-5f6a-89ce-cf490ba12180
+- authoredOn: 2113-08-16T01:35:28-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-14T16:01:29-04:00, medicationReference: Medication/d0e2f400-3169-5791-99df-a723078b70c8
+- authoredOn: 2113-09-14T16:25:08-04:00, medicationReference: Medication/df29307b-9ab1-51c3-a9b5-73b7d8eb153b
+- authoredOn: 2113-09-12T15:22:10-04:00, medicationReference: Medication/ededffb2-16a3-5a9b-aef7-6ebe82969404
+- authoredOn: 2113-09-13T08:10:47-04:00, medicationReference: Medication/0c709e19-555e-59c2-8709-160d92f3616a
+- authoredOn: 2113-09-15T23:22:45-04:00, medicationReference: Medication/56426da6-27f4-54d4-9825-66883552b71f
+- authoredOn: 2113-09-19T13:27:54-04:00, medicationReference: Medication/b111e720-0284-5dbe-851a-be4c0baa6371
+- authoredOn: 2113-08-17T20:38:10-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-16T08:49:13-04:00, medicationReference: Medication/5d65b9b6-1b5c-5472-9186-70f8a20a4532
+- authoredOn: 2113-09-15T21:33:09-04:00, medicationReference: Medication/81170494-4c3c-5777-96cc-0eb0b70c0ca4
+- authoredOn: 2113-08-16T17:50:06-04:00, medicationReference: Medication/5a321a1b-59f3-5f96-8911-6bd3787174ee
+- authoredOn: 2113-09-12T20:49:33-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-13T08:11:15-04:00, medicationReference: Medication/bd1452a1-bde5-5f00-8568-887a550ca164
+- authoredOn: 2113-09-12T15:21:37-04:00, medicationReference: Medication/727b594d-c439-5953-9a9a-8181ae41ed4e
+",[[1]]
+2026-03-07_17-55-37_run02,b20d40188481222bfbb9b02f,What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?,1,1,2166-08-21T23:09:00-04:00,The first time patient 10014078 was admitted into a hospital via emergency room was 2166-08-21T23:09:00-04:00.,[['2166-08-21 23:09:00']]
+2026-03-07_17-55-37_run02,c2a42482b7f7bf97e37b7a73,Has patient 10018328 visited the hospital for admission since 1 year ago?,1,1,Yes,"Yes, patient 10018328 has visited the hospital for admission since 1 year ago. The encounters occurred between 2154-02-05T21:58:00-05:00 and 2154-05-03T14:00:00-04:00.",[[1]]
+2026-03-07_17-55-37_run02,dcfe3d31d256b6f0069568e5,"When, since 02/2142, was the first time patient 10027445 was prescribed a medication via the nu route?",1,1,2142-08-30T23:38:04-04:00,2142-08-30T23:38:04-04:00,[['2142-08-31 00:00:00']]
+2026-03-07_17-55-37_run02,dd2de211b42f9be113f51d60,What is patient 10020944's sex?,1,1,male,male,[['M']]
+2026-03-07_17-55-37_run02,df5a3dc1bac62f8679a50e44,Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?,1,1,"I cannot find the information about the first measured value. However, the last measured value is 10.9. Therefore, I cannot determine if the last measured value is greater than the first.",I cannot determine if the % hemoglobin a1c value measured last on the first hospital visit is greater than the value first measured on the first hospital visit. The provided data only contains one measurement: 10.9% on 2137-06-19T19:15:00-04:00 during the encounter Encounter/58eccf5b-33fa-54f7-8cf6-0333aa47cea9.,[[0]]
+2026-03-07_17-55-37_run02,e1b0ecc193437991940016e6,"Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?",1,1,Yes,"Yes, patient 42f0ed8f-d744-5edb-a05d-8e011c1fbd64 has been prescribed glipizide xl, 0.9% sodium chloride, and insulin human regular.",[[1]]
+2026-03-07_17-55-37_run02,f59622e4ac592f700d2dbc87,Have any procedures been performed on patient 10005817 since 2132?,1,1,Yes,"Yes, the following procedures have been performed on patient 10005817 since 2132: 2132-12-15T00:00:00-05:00, 2132-12-15T00:00:00-05:00, 2132-12-15T00:00:00-05:00.",[[1]]

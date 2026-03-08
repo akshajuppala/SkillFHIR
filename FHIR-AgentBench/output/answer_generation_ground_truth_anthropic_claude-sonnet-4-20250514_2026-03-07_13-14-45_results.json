@@ -1,0 +1,438 @@
+[
+  {
+    "split": "train",
+    "question_id": "0565efc9f6e08966694b0d93",
+    "question": "How many times did patient 10001217 go to the hospital?",
+    "sql_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "true_answer": "[[2]]",
+    "assumption": NaN,
+    "patient_fhir_id": "a6e7e991-6801-5425-b435-4ca6b7decfcc",
+    "template": "Count the number of hospital visits of patient {patient_id} [time_filter_global1].",
+    "val_dict": "{'val_placeholder': {'patient_id': 10001217}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_absolute(admissions.admittime)'}}}",
+    "proc_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "d4e47f32-a2bd-5a1b-bebc-f456e25b6b42",
+        "e308bb28-5a85-551e-8ece-4d2410d3e08a"
+      ]
+    },
+    "agent_answer": "I cannot find the information about how many times patient 10001217 went to the hospital. The retrieved FHIR resources show an error (403 Forbidden) when attempting to access the Encounter data, which would contain the hospital visit information. Without access to the Encounter resources, I cannot determine the number of hospital visits for this patient.",
+    "agent_fhir_resources": {
+      "Encounter": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: How many times did patient 10001217 go to the hospital?\n\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc.\n\nRetrieved FHIR resources (ground truth):\nEncounter (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/projects/your-gcp-project-id/locations/your-fhir-dataset-location/datasets/your-dataset-id/fhirStores/fhir-store-id%20(usually%20the%20same%20as%20dataset_id)/fhir/Encounter?_id=d4e47f32-a2bd-5a1b-bebc-f4..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information about how many times patient 10001217 went to the hospital. The retrieved FHIR resources show an error (403 Forbidden) when attempting to access the Encounter data, which would contain the hospital visit information. Without access to the Encounter resources, I cannot determine the number of hospital visits for this patient."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 419,
+      "completion_tokens": 76,
+      "total_tokens": 495,
+      "cost": 0.002397
+    },
+    "error": null,
+    "question_with_context": "Question: How many times did patient 10001217 go to the hospital?\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc."
+  },
+  {
+    "split": "train",
+    "question_id": "402ffae6336ceeb14052f50e",
+    "question": "Was patient 10018328 diagnosed with anything in the first hospital visit?",
+    "sql_query": "SELECT COUNT(*)>0 FROM diagnoses_icd WHERE diagnoses_icd.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 )",
+    "true_answer": "[[1]]",
+    "assumption": NaN,
+    "patient_fhir_id": "71a27b6b-5e41-509f-83a8-8f47e8fb8d78",
+    "template": "Has_verb patient {patient_id} received any diagnosis [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10018328}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT COUNT(*)>0 FROM diagnoses_icd WHERE diagnoses_icd.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 )",
+    "main_table_name": "diagnoses_icd",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Condition": [
+        "54305768-49b9-598c-8b3b-483b2ec86100",
+        "bcc812bc-a287-5a91-8857-8d0c5dd93fbe",
+        "750d8305-b0a4-5f67-ba00-6f656b531a6b",
+        "49785909-624a-58f3-af21-ec803ea2a78f",
+        "cad6d2c9-6dba-5f10-ab1e-14378c94071f",
+        "686d030b-e3bf-5cf5-81ef-4b6bc5b767eb",
+        "6dfae3e7-dfdd-5f1c-b822-92a0e9cd94b8",
+        "1026a016-874a-5589-84c8-7de2c65863cf",
+        "56ff22bc-490d-5566-b950-30783780923c",
+        "fdd6dfe2-c388-53f5-abdc-b4a820c77c55",
+        "5bdfbe0c-19fe-576f-aa8a-be8cbe3a3f34",
+        "cb7f7493-30fb-520a-911d-f3029b4c73f8"
+      ]
+    },
+    "agent_answer": "I cannot find the information about diagnoses from the first hospital visit for patient 10018328. The retrieved FHIR resources show an error (403 Forbidden) when attempting to access the Condition resources, which would contain the diagnosis information. Without access to the actual condition data, I cannot determine what, if anything, the patient was diagnosed with during their first hospital visit.",
+    "agent_fhir_resources": {
+      "Condition": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Was patient 10018328 diagnosed with anything in the first hospital visit?\n\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\n\nRetrieved FHIR resources (ground truth):\nCondition (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/projects/your-gcp-project-id/locations/your-fhir-dataset-location/datasets/your-dataset-id/fhirStores/fhir-store-id%20(usually%20the%20same%20as%20dataset_id)/fhir/Condition?_id=54305768..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information about diagnoses from the first hospital visit for patient 10018328. The retrieved FHIR resources show an error (403 Forbidden) when attempting to access the Condition resources, which would contain the diagnosis information. Without access to the actual condition data, I cannot determine what, if anything, the patient was diagnosed with during their first hospital visit."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 667,
+      "completion_tokens": 82,
+      "total_tokens": 749,
+      "cost": 0.0032310000000000004
+    },
+    "error": null,
+    "question_with_context": "Question: Was patient 10018328 diagnosed with anything in the first hospital visit?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78."
+  },
+  {
+    "split": "train",
+    "question_id": "546a49550415320fbb9316ad",
+    "question": "What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?",
+    "sql_query": "SELECT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 ) AND prescriptions.route = 'IV' AND datetime(prescriptions.starttime,'start of year') = datetime('2154-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '05' ORDER BY prescriptions.starttime DESC LIMIT 1",
+    "true_answer": "[['2154-05-02 17:00:00']]",
+    "assumption": "Assume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "71a27b6b-5e41-509f-83a8-8f47e8fb8d78",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} was prescribed a medication via {drug_route} route [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10018328, 'drug_route': 'iv'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY prescriptions.starttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_exact1(prescriptions.starttime)'}, 'time_filter_global1': {'nlq': 'in 05/this year', 'sql': \"AND datetime(prescriptions.starttime,'start of year') = datetime('2154-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '05'\", 'type': 'mix-month-this_year', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_global1_absolute(prescriptions.starttime)'}}}",
+    "proc_query": "SELECT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 ) AND prescriptions.route = 'IV' AND datetime(prescriptions.starttime,'start of year') = datetime('2154-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '05' ORDER BY prescriptions.starttime DESC LIMIT 1",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "d47a6867-82e7-5273-a74b-63955208ec8e"
+      ],
+      "MedicationRequest": [
+        "2aa565d3-a78e-5749-8c57-469231a623de"
+      ]
+    },
+    "agent_answer": "I cannot find the information to answer your question. The retrieved FHIR resources show 403 Forbidden errors when attempting to access both the Medication and MedicationRequest resources. Without access to the actual medication data, I cannot determine when patient 10018328 was last prescribed a medication via the IV route in May of this year.\n\nTo answer this question, I would need access to MedicationRequest resources that contain:\n- The patient reference\n- Dosage instructions with route information (specifically IV/intravenous)\n- Prescription dates from May 2154",
+    "agent_fhir_resources": {
+      "Medication": [],
+      "MedicationRequest": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?\n\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information to answer your question. The retrieved FHIR resources show 403 Forbidden errors when attempting to access both the Medication and MedicationRequest resources. Without access to the actual medication data, I cannot determine when patient 10018328 was last prescribed a medication via the IV route in May of this year.\n\nTo answer this question, I would need access to MedicationRequest resources that contain:\n- The patient reference\n- Dosage instructions with route information (specifically IV/intravenous)\n- Prescription dates from May 2154"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 598,
+      "completion_tokens": 127,
+      "total_tokens": 725,
+      "cost": 0.003699
+    },
+    "error": null,
+    "question_with_context": "Question: What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "test",
+    "question_id": "883c4d0f0f9708f99cf278d8",
+    "question": "What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?",
+    "sql_query": "SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' ORDER BY labevents.charttime DESC LIMIT 1 )",
+    "true_answer": "[[15.2]]",
+    "assumption": "Assume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "4365e125-c049-525a-9459-16d5e6947ad2",
+    "template": "What was the [time_filter_exact1] measured value of a {lab_name} lab test of patient {patient_id} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'lab_name': 'calcium, urine', 'patient_id': 10021487}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY labevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact1(labevents.charttime)'}, 'time_filter_global1': {'nlq': 'in 12/this year', 'sql': \"AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12'\", 'type': 'mix-month-this_year', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_global1_absolute(labevents.charttime)'}}}",
+    "proc_query": "SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' ORDER BY labevents.charttime DESC LIMIT 1 )",
+    "main_table_name": "labevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "279a0ca8-c221-5085-8be4-9086c372f3ce"
+      ]
+    },
+    "agent_answer": "I cannot find the information about the last value of a lab test of calcium, urine in 12/this year for patient 10021487. The retrieved FHIR resource shows a 403 Forbidden error, which means the observation data could not be accessed. Without access to the actual observation data, I cannot determine the calcium urine test value you're looking for.",
+    "agent_fhir_resources": {
+      "Observation": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?\n\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/pro..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information about the last value of a lab test of calcium, urine in 12/this year for patient 10021487. The retrieved FHIR resource shows a 403 Forbidden error, which means the observation data could not be accessed. Without access to the actual observation data, I cannot determine the calcium urine test value you're looking for."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 441,
+      "completion_tokens": 82,
+      "total_tokens": 523,
+      "cost": 0.0025529999999999997
+    },
+    "error": null,
+    "question_with_context": "Question: What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "df5a3dc1bac62f8679a50e44",
+    "question": "Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?",
+    "sql_query": "SELECT ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime DESC LIMIT 1 ) ) > ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime ASC LIMIT 1 ) )",
+    "true_answer": "[[0]]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "bc2a74ce-4069-5983-9423-1c175f7854d9",
+    "template": "Is the value of {lab_name} of patient {patient_id} [time_filter_exact2] measured [time_filter_global2] [comparison] than the [time_filter_exact1] value measured [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10023239, 'lab_name': '% hemoglobin a1c'}, 'op_placeholder': {'comparison': {'nlq': 'greater', 'sql': '>', 'type': 'greater', 'sql_pattern': '[comparison]'}}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY labevents.charttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact1(labevents.charttime)'}, 'time_filter_exact2': {'nlq': 'last', 'sql': 'ORDER BY labevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact2(labevents.charttime)'}, 'time_filter_global1': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}, 'time_filter_global2': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global2_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime DESC LIMIT 1 ) ) > ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime ASC LIMIT 1 ) )",
+    "main_table_name": "labevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "466e9c38-b956-51bf-8bc8-f921358916b2"
+      ]
+    },
+    "agent_answer": "I cannot find the information needed to answer your question. The retrieved FHIR resources show an error (403 Forbidden) when attempting to access the Observation data that would contain the hemoglobin A1c measurements. Without access to the actual observation data, I cannot determine the hemoglobin A1c values or compare measurements between hospital visits.",
+    "agent_fhir_resources": {
+      "Observation": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?\n\nContext:\nPatient FHIR ID is bc2a74ce-4069-5983-9423-1c175f7854d9.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information needed to answer your question. The retrieved FHIR resources show an error (403 Forbidden) when attempting to access the Observation data that would contain the hemoglobin A1c measurements. Without access to the actual observation data, I cannot determine the hemoglobin A1c values or compare measurements between hospital visits."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 427,
+      "completion_tokens": 78,
+      "total_tokens": 505,
+      "cost": 0.002451
+    },
+    "error": null,
+    "question_with_context": "Question: Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?\nContext:\nPatient FHIR ID is bc2a74ce-4069-5983-9423-1c175f7854d9.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "5c0ef35bdd581b7068ef254e",
+    "question": "What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?",
+    "sql_query": "SELECT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10006053 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Potassium, Whole Blood' ) AND strftime('%Y-%m',labevents.charttime) = '2111-11' ORDER BY labevents.valuenum ASC, labevents.charttime DESC LIMIT 1",
+    "true_answer": "[['2111-11-14 05:00:00']]",
+    "assumption": "Assume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "a7bbf9a2-f7fe-5815-a637-fa59bd70b374",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} had the [sort] value of {lab_name} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10006053, 'lab_name': 'potassium, whole blood'}, 'op_placeholder': {'sort': {'nlq': 'minimum', 'sql': 'ORDER BY labevents.valuenum ASC LIMIT 1', 'type': 'min', 'sql_pattern': 'sort(labevents.valuenum)'}}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY labevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact1(labevents.charttime)'}, 'time_filter_global1': {'nlq': 'in 11/2111', 'sql': \"AND strftime('%Y-%m',labevents.charttime) = '2111-11'\", 'type': 'abs-month-in', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_global1_absolute(labevents.charttime)'}}}",
+    "proc_query": "SELECT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10006053 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Potassium, Whole Blood' ) AND strftime('%Y-%m',labevents.charttime) = '2111-11' ORDER BY labevents.valuenum ASC, labevents.charttime DESC LIMIT 1",
+    "main_table_name": "labevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "fceb1b63-8f93-5593-8731-4c92cde00a88"
+      ]
+    },
+    "agent_answer": "I cannot find the information to answer your question. The retrieved FHIR resource shows an error (403 Client Error: Forbidden), which means I don't have access to the actual observation data needed to determine when patient 10006053 had their minimum potassium, whole blood value in November 2111.\n\nTo answer this question, I would need access to the patient's laboratory observation records containing potassium measurements from November 2111, but the data retrieval failed due to access restrictions.",
+    "agent_fhir_resources": {
+      "Observation": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?\n\nContext:\nPatient FHIR ID is a7bbf9a2-f7fe-5815-a637-fa59bd70b374.\nAssume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information to answer your question. The retrieved FHIR resource shows an error (403 Client Error: Forbidden), which means I don't have access to the actual observation data needed to determine when patient 10006053 had their minimum potassium, whole blood value in November 2111.\n\nTo answer this question, I would need access to the patient's laboratory observation records containing potassium measurements from November 2111, but the data retrieval failed due to access restrictions."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 445,
+      "completion_tokens": 109,
+      "total_tokens": 554,
+      "cost": 0.00297
+    },
+    "error": null,
+    "question_with_context": "Question: What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?\nContext:\nPatient FHIR ID is a7bbf9a2-f7fe-5815-a637-fa59bd70b374.\nAssume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "valid",
+    "question_id": "b20d40188481222bfbb9b02f",
+    "question": "What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?",
+    "sql_query": "SELECT admissions.admittime FROM admissions WHERE admissions.subject_id = 10014078 AND admissions.admission_location = 'EMERGENCY ROOM' AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1",
+    "true_answer": "[['2166-08-21 23:09:00']]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "807d2a03-9c57-55e3-a443-09fc8f1de866",
+    "template": "When was the [time_filter_exact1] hospital admission time that patient {patient_id} was admitted via {admission_route}?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10014078, 'admission_route': 'emergency room'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'exact-first', 'col': ['admissions.admittime'], 'sql_pattern': 'time_filter_exact1(admissions.admittime)'}}}",
+    "proc_query": "SELECT admissions.admittime FROM admissions WHERE admissions.subject_id = 10014078 AND admissions.admission_location = 'EMERGENCY ROOM' AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "e2363523-1e90-571e-b18e-135098eb3be3"
+      ]
+    },
+    "agent_answer": "I cannot find the information to answer your question. The retrieved FHIR resources show an error (403 Client Error: Forbidden) when attempting to access the Encounter data for this patient. Without access to the encounter records, I cannot determine when patient 10014078 was first admitted to a hospital via the emergency room.\n\nTo answer this question, I would need access to the patient's Encounter resources that contain admission details, including the admission source and timestamps.",
+    "agent_fhir_resources": {
+      "Encounter": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?\n\nContext:\nPatient FHIR ID is 807d2a03-9c57-55e3-a443-09fc8f1de866.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nEncounter (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/projects/your-gcp-project-id/location..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information to answer your question. The retrieved FHIR resources show an error (403 Client Error: Forbidden) when attempting to access the Encounter data for this patient. Without access to the encounter records, I cannot determine when patient 10014078 was first admitted to a hospital via the emergency room.\n\nTo answer this question, I would need access to the patient's Encounter resources that contain admission details, including the admission source and timestamps."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 419,
+      "completion_tokens": 101,
+      "total_tokens": 520,
+      "cost": 0.002772
+    },
+    "error": null,
+    "question_with_context": "Question: What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?\nContext:\nPatient FHIR ID is 807d2a03-9c57-55e3-a443-09fc8f1de866.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "a0d612dc021f06119cd82641",
+    "question": "When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?",
+    "sql_query": "SELECT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure mean' AND d_items.linksto = 'chartevents' ) AND datetime(chartevents.charttime,'start of month') = datetime('2116-12-31 00:00:00','start of month','-0 month') AND strftime('%d',chartevents.charttime) = '12' ORDER BY chartevents.valuenum DESC, chartevents.charttime ASC LIMIT 1",
+    "true_answer": "[['2116-12-12 12:00:00']]",
+    "assumption": "Assume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure.",
+    "patient_fhir_id": "4365e125-c049-525a-9459-16d5e6947ad2",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} had the [sort] {vital_name} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10021487, 'vital_name': 'arterial blood pressure mean'}, 'op_placeholder': {'sort': {'nlq': 'maximum', 'sql': 'ORDER BY chartevents.valuenum DESC LIMIT 1', 'type': 'max', 'sql_pattern': 'sort(chartevents.valuenum)'}}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY chartevents.charttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['chartevents.charttime'], 'sql_pattern': 'time_filter_exact1(chartevents.charttime)'}, 'time_filter_global1': {'nlq': 'on this month/12', 'sql': \"AND datetime(chartevents.charttime,'start of month') = datetime('2116-12-31 00:00:00','start of month','-0 month') AND strftime('%d',chartevents.charttime) = '12'\", 'type': 'mix-day-this_month', 'col': ['chartevents.charttime'], 'sql_pattern': 'time_filter_global1_absolute(chartevents.charttime)'}}}",
+    "proc_query": "SELECT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure mean' AND d_items.linksto = 'chartevents' ) AND datetime(chartevents.charttime,'start of month') = datetime('2116-12-31 00:00:00','start of month','-0 month') AND strftime('%d',chartevents.charttime) = '12' ORDER BY chartevents.valuenum DESC, chartevents.charttime ASC LIMIT 1",
+    "main_table_name": "chartevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "36419b1d-3ec6-53ce-9b46-9e188eea7849"
+      ]
+    },
+    "agent_answer": "I cannot find the information to answer your question. The retrieved FHIR resource shows a 403 Forbidden error, which means I don't have access to the observation data needed to determine when patient 10021487 had their maximum mean blood pressure in December 2116.\n\nTo answer this question, I would need access to the patient's \"Arterial Blood Pressure mean\" observations for December 2116, but the system returned an access error instead of the actual observation data.",
+    "agent_fhir_resources": {
+      "Observation": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?\n\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/projects/your-gcp-project-id/locations/you..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information to answer your question. The retrieved FHIR resource shows a 403 Forbidden error, which means I don't have access to the observation data needed to determine when patient 10021487 had their maximum mean blood pressure in December 2116.\n\nTo answer this question, I would need access to the patient's \"Arterial Blood Pressure mean\" observations for December 2116, but the system returned an access error instead of the actual observation data."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 437,
+      "completion_tokens": 106,
+      "total_tokens": 543,
+      "cost": 0.002901
+    },
+    "error": null,
+    "question_with_context": "Question: When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure."
+  },
+  {
+    "split": "train",
+    "question_id": "dd2de211b42f9be113f51d60",
+    "question": "What is patient 10020944's sex?",
+    "sql_query": "SELECT patients.gender FROM patients WHERE patients.subject_id = 10020944",
+    "true_answer": "[['M']]",
+    "assumption": NaN,
+    "patient_fhir_id": "a87c1099-8c87-5548-8fc0-56972a82cebf",
+    "template": "What is the gender of patient {patient_id}?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10020944}, 'op_placeholder': {}, 'time_placeholder': {}}",
+    "proc_query": "SELECT patients.gender FROM patients WHERE patients.subject_id = 10020944",
+    "main_table_name": "patients",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Patient": [
+        "a87c1099-8c87-5548-8fc0-56972a82cebf"
+      ]
+    },
+    "agent_answer": "I cannot find the information about patient 10020944's sex. The retrieved FHIR resource shows a 403 Forbidden error, which means the patient data could not be accessed from the FHIR server. Without access to the patient's FHIR resource, I cannot determine their sex.",
+    "agent_fhir_resources": {
+      "Patient": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What is patient 10020944's sex?\n\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf.\n\nRetrieved FHIR resources (ground truth):\nPatient (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/projects/your-gcp-project-id/locations/your-fhir-dataset-location/datasets/your-dataset-id/fhirStores/fhir-store-id%20(usually%20the%20same%20as%20dataset_id)/fhir/Patient?_id=a87c1099-8c87-5548-8fc0-56972a82cebf&_count=1000\"\n  }\n..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information about patient 10020944's sex. The retrieved FHIR resource shows a 403 Forbidden error, which means the patient data could not be accessed from the FHIR server. Without access to the patient's FHIR resource, I cannot determine their sex."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 383,
+      "completion_tokens": 68,
+      "total_tokens": 451,
+      "cost": 0.002169
+    },
+    "error": null,
+    "question_with_context": "Question: What is patient 10020944's sex?\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf."
+  },
+  {
+    "split": "train",
+    "question_id": "e1b0ecc193437991940016e6",
+    "question": "Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?",
+    "sql_query": "SELECT COUNT(*)>0 FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10029484 ) AND prescriptions.drug IN ( 'GlipiZIDE XL', '0.9% Sodium Chloride', 'Insulin Human Regular' )",
+    "true_answer": "[[1]]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "42f0ed8f-d744-5edb-a05d-8e011c1fbd64",
+    "template": "Has_verb patient {patient_id} been prescribed {drug_name1}, {drug_name2}, or {drug_name3} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'drug_name1': 'glipizide xl', 'drug_name2': '0.9% sodium chloride', 'drug_name3': 'insulin human regular', 'patient_id': 10029484}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT COUNT(*)>0 FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10029484 ) AND prescriptions.drug IN ( 'GlipiZIDE XL', '0.9% Sodium Chloride', 'Insulin Human Regular' )",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "2b2d3a39-ca72-5dfc-a66f-e13c931529c8",
+        "67c63bce-9c79-55f8-84d0-628ccae0b01a",
+        "adad6bd7-9840-54de-a5c1-d4471dcd0a87",
+        "ac3ebaa3-4368-536b-9d92-2d9962a65cb7",
+        "2a01db78-fedc-50e0-b545-d44fa4aa8c71"
+      ],
+      "MedicationRequest": [
+        "8fa8d3a6-f68e-5d82-9e2a-96b64a021601",
+        "b34e18be-eda9-541b-9ea4-ff28d4ffc36c",
+        "e4a7b511-8e35-5144-931f-b7efdfa8f514"
+      ]
+    },
+    "agent_answer": "I cannot find the information needed to answer your question. The retrieved FHIR resources show 403 Forbidden errors when attempting to access both the Medication and MedicationRequest resources for this patient. Without access to the medication data, I cannot determine whether patient 10029484 has been prescribed glipizide xl, 0.9% sodium chloride, or insulin human regular.\n\nTo answer this question, I would need successful retrieval of the patient's medication records from the FHIR server.",
+    "agent_fhir_resources": {
+      "Medication": [],
+      "MedicationRequest": []
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?\n\nContext:\nPatient FHIR ID is 42f0ed8f-d744-5edb-a05d-8e011c1fbd64.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (1 resource(s)):\n[\n  {\n    \"error\": \"403 Client Error: Forbidden for url: https://healthcare.googleapis.com/v1/projects/your-gcp-project-id/locations/yo..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot find the information needed to answer your question. The retrieved FHIR resources show 403 Forbidden errors when attempting to access both the Medication and MedicationRequest resources for this patient. Without access to the medication data, I cannot determine whether patient 10029484 has been prescribed glipizide xl, 0.9% sodium chloride, or insulin human regular.\n\nTo answer this question, I would need successful retrieval of the patient's medication records from the FHIR server."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 744,
+      "completion_tokens": 112,
+      "total_tokens": 856,
+      "cost": 0.0039120000000000005
+    },
+    "error": null,
+    "question_with_context": "Question: Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?\nContext:\nPatient FHIR ID is 42f0ed8f-d744-5edb-a05d-8e011c1fbd64.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  }
+]

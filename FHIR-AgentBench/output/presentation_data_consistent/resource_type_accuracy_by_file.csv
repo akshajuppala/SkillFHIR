@@ -1,0 +1,73 @@
+true_fhir_resource_types,answer_correctness,provider,condition,file
+{Condition},1.0,anthropic,with_skills,2026-03-07_17-02-48_run01_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Encounter},0.9565217391304348,anthropic,with_skills,2026-03-07_17-02-48_run01_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+"{Medication, MedicationRequest}",0.5806451612903226,anthropic,with_skills,2026-03-07_17-02-48_run01_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Observation},0.825,anthropic,with_skills,2026-03-07_17-02-48_run01_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Patient},1.0,anthropic,with_skills,2026-03-07_17-02-48_run01_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Procedure},1.0,anthropic,with_skills,2026-03-07_17-02-48_run01_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Condition},1.0,anthropic,without_skills,2026-03-07_17-02-48_run01_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Encounter},0.9565217391304348,anthropic,without_skills,2026-03-07_17-02-48_run01_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+"{Medication, MedicationRequest}",0.4838709677419355,anthropic,without_skills,2026-03-07_17-02-48_run01_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Observation},0.825,anthropic,without_skills,2026-03-07_17-02-48_run01_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Patient},1.0,anthropic,without_skills,2026-03-07_17-02-48_run01_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Procedure},1.0,anthropic,without_skills,2026-03-07_17-02-48_run01_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Condition},1.0,anthropic,with_skills,2026-03-07_17-02-48_run02_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Encounter},0.9565217391304348,anthropic,with_skills,2026-03-07_17-02-48_run02_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+"{Medication, MedicationRequest}",0.5806451612903226,anthropic,with_skills,2026-03-07_17-02-48_run02_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Observation},0.825,anthropic,with_skills,2026-03-07_17-02-48_run02_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Patient},1.0,anthropic,with_skills,2026-03-07_17-02-48_run02_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Procedure},1.0,anthropic,with_skills,2026-03-07_17-02-48_run02_with_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Condition},1.0,anthropic,without_skills,2026-03-07_17-02-48_run02_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Encounter},0.9565217391304348,anthropic,without_skills,2026-03-07_17-02-48_run02_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+"{Medication, MedicationRequest}",0.5161290322580645,anthropic,without_skills,2026-03-07_17-02-48_run02_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Observation},0.8,anthropic,without_skills,2026-03-07_17-02-48_run02_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Patient},1.0,anthropic,without_skills,2026-03-07_17-02-48_run02_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Procedure},1.0,anthropic,without_skills,2026-03-07_17-02-48_run02_without_skills_anthropic_claude-sonnet-4-20250514_results_eval.json
+{Condition},1.0,gemini,with_skills,2026-03-07_17-55-37_run01_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Encounter},1.0,gemini,with_skills,2026-03-07_17-55-37_run01_with_skills_gemini_gemini-2.0-flash_results_eval.json
+"{Medication, MedicationRequest}",0.9,gemini,with_skills,2026-03-07_17-55-37_run01_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Observation},0.9166666666666666,gemini,with_skills,2026-03-07_17-55-37_run01_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Patient},1.0,gemini,with_skills,2026-03-07_17-55-37_run01_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Procedure},1.0,gemini,with_skills,2026-03-07_17-55-37_run01_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Condition},1.0,gemini,without_skills,2026-03-07_17-55-37_run01_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Encounter},1.0,gemini,without_skills,2026-03-07_17-55-37_run01_without_skills_gemini_gemini-2.0-flash_results_eval.json
+"{Medication, MedicationRequest}",0.9,gemini,without_skills,2026-03-07_17-55-37_run01_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Observation},0.8333333333333334,gemini,without_skills,2026-03-07_17-55-37_run01_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Patient},1.0,gemini,without_skills,2026-03-07_17-55-37_run01_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Procedure},1.0,gemini,without_skills,2026-03-07_17-55-37_run01_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Condition},1.0,gemini,with_skills,2026-03-07_17-55-37_run02_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Encounter},1.0,gemini,with_skills,2026-03-07_17-55-37_run02_with_skills_gemini_gemini-2.0-flash_results_eval.json
+"{Medication, MedicationRequest}",0.9,gemini,with_skills,2026-03-07_17-55-37_run02_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Observation},0.9166666666666666,gemini,with_skills,2026-03-07_17-55-37_run02_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Patient},1.0,gemini,with_skills,2026-03-07_17-55-37_run02_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Procedure},1.0,gemini,with_skills,2026-03-07_17-55-37_run02_with_skills_gemini_gemini-2.0-flash_results_eval.json
+{Condition},1.0,gemini,without_skills,2026-03-07_17-55-37_run02_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Encounter},1.0,gemini,without_skills,2026-03-07_17-55-37_run02_without_skills_gemini_gemini-2.0-flash_results_eval.json
+"{Medication, MedicationRequest}",0.9,gemini,without_skills,2026-03-07_17-55-37_run02_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Observation},0.8333333333333334,gemini,without_skills,2026-03-07_17-55-37_run02_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Patient},1.0,gemini,without_skills,2026-03-07_17-55-37_run02_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Procedure},1.0,gemini,without_skills,2026-03-07_17-55-37_run02_without_skills_gemini_gemini-2.0-flash_results_eval.json
+{Condition},0.0,openai,with_skills,2026-03-07_17-55-37_run01_with_skills_o4-mini_results_eval.json
+{Encounter},0.0,openai,with_skills,2026-03-07_17-55-37_run01_with_skills_o4-mini_results_eval.json
+"{Medication, MedicationRequest}",0.0,openai,with_skills,2026-03-07_17-55-37_run01_with_skills_o4-mini_results_eval.json
+{Observation},0.0,openai,with_skills,2026-03-07_17-55-37_run01_with_skills_o4-mini_results_eval.json
+{Patient},0.0,openai,with_skills,2026-03-07_17-55-37_run01_with_skills_o4-mini_results_eval.json
+{Procedure},0.0,openai,with_skills,2026-03-07_17-55-37_run01_with_skills_o4-mini_results_eval.json
+{Condition},0.0,openai,without_skills,2026-03-07_17-55-37_run01_without_skills_o4-mini_results_eval.json
+{Encounter},0.0,openai,without_skills,2026-03-07_17-55-37_run01_without_skills_o4-mini_results_eval.json
+"{Medication, MedicationRequest}",0.0,openai,without_skills,2026-03-07_17-55-37_run01_without_skills_o4-mini_results_eval.json
+{Observation},0.0,openai,without_skills,2026-03-07_17-55-37_run01_without_skills_o4-mini_results_eval.json
+{Patient},0.0,openai,without_skills,2026-03-07_17-55-37_run01_without_skills_o4-mini_results_eval.json
+{Procedure},0.0,openai,without_skills,2026-03-07_17-55-37_run01_without_skills_o4-mini_results_eval.json
+{Condition},0.0,openai,with_skills,2026-03-07_17-55-37_run02_with_skills_o4-mini_results_eval.json
+{Encounter},0.0,openai,with_skills,2026-03-07_17-55-37_run02_with_skills_o4-mini_results_eval.json
+"{Medication, MedicationRequest}",0.0,openai,with_skills,2026-03-07_17-55-37_run02_with_skills_o4-mini_results_eval.json
+{Observation},0.0,openai,with_skills,2026-03-07_17-55-37_run02_with_skills_o4-mini_results_eval.json
+{Patient},0.0,openai,with_skills,2026-03-07_17-55-37_run02_with_skills_o4-mini_results_eval.json
+{Procedure},0.0,openai,with_skills,2026-03-07_17-55-37_run02_with_skills_o4-mini_results_eval.json
+{Condition},0.0,openai,without_skills,2026-03-07_17-55-37_run02_without_skills_o4-mini_results_eval.json
+{Encounter},0.0,openai,without_skills,2026-03-07_17-55-37_run02_without_skills_o4-mini_results_eval.json
+"{Medication, MedicationRequest}",0.0,openai,without_skills,2026-03-07_17-55-37_run02_without_skills_o4-mini_results_eval.json
+{Observation},0.0,openai,without_skills,2026-03-07_17-55-37_run02_without_skills_o4-mini_results_eval.json
+{Patient},0.0,openai,without_skills,2026-03-07_17-55-37_run02_without_skills_o4-mini_results_eval.json
+{Procedure},0.0,openai,without_skills,2026-03-07_17-55-37_run02_without_skills_o4-mini_results_eval.json

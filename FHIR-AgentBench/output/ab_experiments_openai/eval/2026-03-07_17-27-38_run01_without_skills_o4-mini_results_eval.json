@@ -1,0 +1,1902 @@
+[
+  {
+    "question_id":"0565efc9f6e08966694b0d93",
+    "question":"How many times did patient 10001217 go to the hospital?",
+    "assumption":null,
+    "question_with_context":"Question: How many times did patient 10001217 go to the hospital?\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc.",
+    "true_answer":"[[2]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[2]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Count the number of hospital visits of patient {patient_id} [time_filter_global1]."
+  },
+  {
+    "question_id":"402ffae6336ceeb14052f50e",
+    "question":"Was patient 10018328 diagnosed with anything in the first hospital visit?",
+    "assumption":null,
+    "question_with_context":"Question: Was patient 10018328 diagnosed with anything in the first hospital visit?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Condition}",
+    "template":"Has_verb patient {patient_id} received any diagnosis [time_filter_global1]?"
+  },
+  {
+    "question_id":"546a49550415320fbb9316ad",
+    "question":"What was the last time in 05\/this year patient 10018328 was prescribed a medication via the iv route?",
+    "assumption":"Assume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the last time in 05\/this year patient 10018328 was prescribed a medication via the iv route?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2154-05-02 17:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2154-05-02 17:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} was prescribed a medication via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"883c4d0f0f9708f99cf278d8",
+    "question":"What was the last value of a lab test of calcium, urine in 12\/this year for patient 10021487?",
+    "assumption":"Assume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the last value of a lab test of calcium, urine in 12\/this year for patient 10021487?\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[15.2]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[15.2]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the [time_filter_exact1] measured value of a {lab_name} lab test of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"df5a3dc1bac62f8679a50e44",
+    "question":"Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?\nContext:\nPatient FHIR ID is bc2a74ce-4069-5983-9423-1c175f7854d9.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[0]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[0]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Is the value of {lab_name} of patient {patient_id} [time_filter_exact2] measured [time_filter_global2] [comparison] than the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"5c0ef35bdd581b7068ef254e",
+    "question":"What was the last time in 11\/2111 patient 10006053 had the minimum potassium, whole blood value?",
+    "assumption":"Assume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the last time in 11\/2111 patient 10006053 had the minimum potassium, whole blood value?\nContext:\nPatient FHIR ID is a7bbf9a2-f7fe-5815-a637-fa59bd70b374.\nAssume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2111-11-14 05:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2111-11-14 05:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} had the [sort] value of {lab_name} [time_filter_global1]?"
+  },
+  {
+    "question_id":"b20d40188481222bfbb9b02f",
+    "question":"What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?\nContext:\nPatient FHIR ID is 807d2a03-9c57-55e3-a443-09fc8f1de866.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2166-08-21 23:09:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2166-08-21 23:09:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"When was the [time_filter_exact1] hospital admission time that patient {patient_id} was admitted via {admission_route}?"
+  },
+  {
+    "question_id":"a0d612dc021f06119cd82641",
+    "question":"When was the first time patient 10021487, on this month\/12, had the maximum mean blood pressure?",
+    "assumption":"Assume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure.",
+    "question_with_context":"Question: When was the first time patient 10021487, on this month\/12, had the maximum mean blood pressure?\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure.",
+    "true_answer":"[['2116-12-12 12:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2116-12-12 12:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} had the [sort] {vital_name} [time_filter_global1]?"
+  },
+  {
+    "question_id":"dd2de211b42f9be113f51d60",
+    "question":"What is patient 10020944's sex?",
+    "assumption":null,
+    "question_with_context":"Question: What is patient 10020944's sex?\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf.",
+    "true_answer":"[['M']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['M']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Patient}",
+    "template":"What is the gender of patient {patient_id}?"
+  },
+  {
+    "question_id":"e1b0ecc193437991940016e6",
+    "question":"Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?\nContext:\nPatient FHIR ID is 42f0ed8f-d744-5edb-a05d-8e011c1fbd64.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed {drug_name1}, {drug_name2}, or {drug_name3} [time_filter_global1]?"
+  },
+  {
+    "question_id":"259109556cec2005a9ea3db8",
+    "question":"What specimen test was first given to patient 10038999?",
+    "assumption":null,
+    "question_with_context":"Question: What specimen test was first given to patient 10038999?\nContext:\nPatient FHIR ID is 5f3dcdb5-bd27-58f5-b990-859b6bcc2d73.",
+    "true_answer":"[['FLUID,OTHER']\n ['FLUID RECEIVED IN BLOOD CULTURE BOTTLES']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['FLUID,OTHER']\n ['FLUID RECEIVED IN BLOOD CULTURE BOTTLES']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the name of the specimen that patient {patient_id} was [time_filter_exact1] tested [time_filter_global1]?"
+  },
+  {
+    "question_id":"06b1eef22357320dc0f8a64a",
+    "question":"For the first time, what was the medication that patient 10026255 was prescribed during the first hospital encounter via the ih route?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: For the first time, what was the medication that patient 10026255 was prescribed during the first hospital encounter via the ih route?\nContext:\nPatient FHIR ID is 9111ccb1-fc93-5599-ab7d-35f1e61d4214.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Albuterol 0.083% Neb Soln']\n ['Albuterol Inhaler']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Albuterol 0.083% Neb Soln']\n ['Albuterol Inhaler']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"1dffdf5fe800e0b9a0dcf1b3",
+    "question":"Has patient 10005866 been in the hospital?",
+    "assumption":null,
+    "question_with_context":"Question: Has patient 10005866 been in the hospital?\nContext:\nPatient FHIR ID is 0c2243d2-987b-5cbd-8eb1-170a80647693.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been admitted to the hospital [time_filter_global1]?"
+  },
+  {
+    "question_id":"2e778bf667b5fbe90f44ef33",
+    "question":"Has patient 10040025 been prescribed with the medication clonidine patch 0.2 mg\/24 hr, avapro, or spironolactone?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Has patient 10040025 been prescribed with the medication clonidine patch 0.2 mg\/24 hr, avapro, or spironolactone?\nContext:\nPatient FHIR ID is adde1635-3110-5e92-b9f0-7a6d845a1784.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed {drug_name1}, {drug_name2}, or {drug_name3} [time_filter_global1]?"
+  },
+  {
+    "question_id":"c2a42482b7f7bf97e37b7a73",
+    "question":"Has patient 10018328 visited the hospital for admission since 1 year ago?",
+    "assumption":"Assume the current time is 2154-12-31 23:59:00.",
+    "question_with_context":"Question: Has patient 10018328 visited the hospital for admission since 1 year ago?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been admitted to the hospital [time_filter_global1]?"
+  },
+  {
+    "question_id":"8a93df214af665f8defd91d1",
+    "question":"What was the change in systolic blood pressure in patient 10037975 second measured on the first icu visit compared to the first value measured on the first icu visit?",
+    "assumption":"Search for 'Arterial Blood Pressure systolic' to find systolic blood pressure.",
+    "question_with_context":"Question: What was the change in systolic blood pressure in patient 10037975 second measured on the first icu visit compared to the first value measured on the first icu visit?\nContext:\nPatient FHIR ID is 837b0984-f3bf-5076-baf5-b727decb4bea.\nSearch for 'Arterial Blood Pressure systolic' to find systolic blood pressure.",
+    "true_answer":"[[-25.]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[-25.]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What is the change in the {vital_name} of patient {patient_id} from the [time_filter_exact2] value measured [time_filter_global2] compared to the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"83ee51e6e7fdc992ab579780",
+    "question":"What was the drug prescribed to patient 10027602 for the last time via the pr route?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the drug prescribed to patient 10027602 for the last time via the pr route?\nContext:\nPatient FHIR ID is e2beb281-c44f-579b-8211-a3749c549e92.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Bisacodyl']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Bisacodyl']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"098b1301820b7d581a339d0f",
+    "question":"What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12\/this year?",
+    "assumption":"Assume the current time is 2133-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12\/this year?\nContext:\nPatient FHIR ID is dd2bf984-33c3-5874-8f68-84113327877e.\nAssume the current time is 2133-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2133-12-18 18:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2133-12-18 18:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} was prescribed a medication via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"576e916cf4beca47606878ba",
+    "question":"When did patient 10016742 during the last hospital visit receive the pt test for the last time?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: When did patient 10016742 during the last hospital visit receive the pt test for the last time?\nContext:\nPatient FHIR ID is 2955c958-192a-50eb-b59d-23a29d7d374e.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2178-07-25 03:04:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2178-07-25 03:04:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} received a {lab_name} lab test [time_filter_global1]?"
+  },
+  {
+    "question_id":"1f40a273d375689f569acb2e",
+    "question":"What culture was patient 10016742 last tested during their first hospital visit?",
+    "assumption":null,
+    "question_with_context":"Question: What culture was patient 10016742 last tested during their first hospital visit?\nContext:\nPatient FHIR ID is 2955c958-192a-50eb-b59d-23a29d7d374e.",
+    "true_answer":"[['STOOL']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['STOOL']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the name of the specimen that patient {patient_id} was [time_filter_exact1] tested [time_filter_global1]?"
+  },
+  {
+    "question_id":"233eeb75a432587011a6b1bc",
+    "question":"Has patient 10024043 entered the hospital?",
+    "assumption":null,
+    "question_with_context":"Question: Has patient 10024043 entered the hospital?\nContext:\nPatient FHIR ID is 7d61fb4e-dc5e-5b1b-a7a6-1d96a3818546.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been admitted to the hospital [time_filter_global1]?"
+  },
+  {
+    "question_id":"2d7404fcfff0b855a4fb2fe9",
+    "question":"What was the name of the specimen test that patient 10011398 got the first on their last hospital visit?",
+    "assumption":null,
+    "question_with_context":"Question: What was the name of the specimen test that patient 10011398 got the first on their last hospital visit?\nContext:\nPatient FHIR ID is c4c29979-f2f5-56db-af5b-1715887727b8.",
+    "true_answer":"[['MRSA SCREEN']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['MRSA SCREEN']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the name of the specimen that patient {patient_id} was [time_filter_exact1] tested [time_filter_global1]?"
+  },
+  {
+    "question_id":"941095e5c2a9df6746e4a383",
+    "question":"What is the difference in patient 10001725's spo2 last measured on the first icu visit compared to the second to last value measured on the first icu visit?",
+    "assumption":"Search for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "question_with_context":"Question: What is the difference in patient 10001725's spo2 last measured on the first icu visit compared to the second to last value measured on the first icu visit?\nContext:\nPatient FHIR ID is 4c9069e4-486b-53a6-8a49-b8520d49ef7e.\nSearch for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "true_answer":"[[-1.]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[-1.]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What is the change in the {vital_name} of patient {patient_id} from the [time_filter_exact2] value measured [time_filter_global2] compared to the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"2e302933ba1ba62f25b09b46",
+    "question":"Calculate the number of distinct drugs prescribed to patient 10022880 since 19 months ago.",
+    "assumption":"Assume the current time is 2177-12-31 23:59:00.",
+    "question_with_context":"Question: Calculate the number of distinct drugs prescribed to patient 10022880 since 19 months ago.\nContext:\nPatient FHIR ID is 13df78e7-150e-5eb7-be5f-5f62b2baee87.\nAssume the current time is 2177-12-31 23:59:00.",
+    "true_answer":"[[31]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[31]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Count the number of drugs patient {patient_id} were prescribed [time_filter_global1]."
+  },
+  {
+    "question_id":"42a6e5d9d3862cee91a004d2",
+    "question":"What was patient 10027602's last prescribed time for bisacodyl during this month?",
+    "assumption":"Assume the current time is 2201-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was patient 10027602's last prescribed time for bisacodyl during this month?\nContext:\nPatient FHIR ID is e2beb281-c44f-579b-8211-a3749c549e92.\nAssume the current time is 2201-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2201-12-11 21:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2201-12-11 21:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} was prescribed {drug_name} [time_filter_global1]?"
+  },
+  {
+    "question_id":"ae413e6191c531e7f585a405",
+    "question":"Has patient 10021312 been provided any medications since 2113?",
+    "assumption":"Assume the current time is 2113-12-31 23:59:00.",
+    "question_with_context":"Question: Has patient 10021312 been provided any medications since 2113?\nContext:\nPatient FHIR ID is e7e213ac-81c0-5c7f-8d57-81519132353e.\nAssume the current time is 2113-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed any medication [time_filter_global1]?"
+  },
+  {
+    "question_id":"56ca21bbb266b349bca3f6e5",
+    "question":"When did since 05\/2180 patient 10000032 receive a microbiology test for the first time?",
+    "assumption":"Assume the current time is 2180-12-31 23:59:00.",
+    "question_with_context":"Question: When did since 05\/2180 patient 10000032 receive a microbiology test for the first time?\nContext:\nPatient FHIR ID is 0a8eebfd-a352-522e-89f0-1d4a13abdebc.\nAssume the current time is 2180-12-31 23:59:00.",
+    "true_answer":"[['2180-05-07 00:10:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2180-05-07 00:10:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] microbiology test of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"f59622e4ac592f700d2dbc87",
+    "question":"Have any procedures been performed on patient 10005817 since 2132?",
+    "assumption":"Assume the current time is 2132-12-31 23:59:00.",
+    "question_with_context":"Question: Have any procedures been performed on patient 10005817 since 2132?\nContext:\nPatient FHIR ID is a2605b15-4f1b-5839-b4ce-fb7a6bc1005f.\nAssume the current time is 2132-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Procedure}",
+    "template":"Has_verb patient {patient_id} received any procedure [time_filter_global1]?"
+  },
+  {
+    "question_id":"dcfe3d31d256b6f0069568e5",
+    "question":"When, since 02\/2142, was the first time patient 10027445 was prescribed a medication via the nu route?",
+    "assumption":"Assume the current time is 2142-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: When, since 02\/2142, was the first time patient 10027445 was prescribed a medication via the nu route?\nContext:\nPatient FHIR ID is 73eac996-32e6-5b25-96fb-7d7414180af9.\nAssume the current time is 2142-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2142-08-31 00:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2142-08-31 00:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} was prescribed a medication via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"4b57287bb27a24b3ea3db358",
+    "question":"Is it patient 10008454's systolic blood pressure last measured on the first icu visit less than second to last measured on the first icu visit?",
+    "assumption":"Search for 'Arterial Blood Pressure systolic' to find systolic blood pressure.",
+    "question_with_context":"Question: Is it patient 10008454's systolic blood pressure last measured on the first icu visit less than second to last measured on the first icu visit?\nContext:\nPatient FHIR ID is dd773280-4157-5168-9481-3d29a5ff82d8.\nSearch for 'Arterial Blood Pressure systolic' to find systolic blood pressure.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Is the {vital_name} of patient {patient_id} [time_filter_exact2] measured [time_filter_global2] [comparison] than the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"0bc993a64b3b18610af5e89f",
+    "question":"Has patient 10027445 visited the hospital throughout this year?",
+    "assumption":"Assume the current time is 2142-12-31 23:59:00.",
+    "question_with_context":"Question: Has patient 10027445 visited the hospital throughout this year?\nContext:\nPatient FHIR ID is 73eac996-32e6-5b25-96fb-7d7414180af9.\nAssume the current time is 2142-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been admitted to the hospital [time_filter_global1]?"
+  },
+  {
+    "question_id":"1452ce7ea3c5edec118c2e61",
+    "question":"Has patient 10021312 gotten any medication this year?",
+    "assumption":"Assume the current time is 2113-12-31 23:59:00.",
+    "question_with_context":"Question: Has patient 10021312 gotten any medication this year?\nContext:\nPatient FHIR ID is e7e213ac-81c0-5c7f-8d57-81519132353e.\nAssume the current time is 2113-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed any medication [time_filter_global1]?"
+  },
+  {
+    "question_id":"c3b19c4c394c0f1b38639a43",
+    "question":"Can you tell how many times patient 10021938 visited the icu this year?",
+    "assumption":"Assume the current time is 2181-12-31 23:59:00.",
+    "question_with_context":"Question: Can you tell how many times patient 10021938 visited the icu this year?\nContext:\nPatient FHIR ID is af0e5009-d87d-52a8-ac8a-676e471c41f1.\nAssume the current time is 2181-12-31 23:59:00.",
+    "true_answer":"[[2]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[2]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Count the number of ICU visits of patient {patient_id} [time_filter_global1]."
+  },
+  {
+    "question_id":"af65283ac3452f4ee5fa0142",
+    "question":"Has patient 10022041 been admitted into an emergency room?",
+    "assumption":null,
+    "question_with_context":"Question: Has patient 10022041 been admitted into an emergency room?\nContext:\nPatient FHIR ID is 52462b6a-9b39-5460-9ee6-1a2d7a20394e.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been to an emergency room [time_filter_global1]?"
+  },
+  {
+    "question_id":"c87fdda7e48ed877eae86d9a",
+    "question":"Has there been any organism found in the first microbiological pleural fluid test of patient 10014729 since 2125?",
+    "assumption":"Assume the current time is 2125-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Has there been any organism found in the first microbiological pleural fluid test of patient 10014729 since 2125?\nContext:\nPatient FHIR ID is f3fc719c-f6e0-5c27-a18f-b4e5afaf279b.\nAssume the current time is 2125-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Has_verb there been any organism found in the [time_filter_exact1] {spec_name} microbiology test of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"f308aa77cb5c6fd783755cf4",
+    "question":"And what was the last time patient 10022017 was prescribed medication using the oral route on their last hospital encounter?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: And what was the last time patient 10022017 was prescribed medication using the oral route on their last hospital encounter?\nContext:\nPatient FHIR ID is a0bcbbc0-b432-5f7d-ac63-28212f20dead.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2189-09-10 20:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2189-09-10 20:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} was prescribed a medication via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"d2b11a845b1f86d3c1436906",
+    "question":"Can you tell me when patient 10020944 had their first stool microbiology test since 13 months ago?",
+    "assumption":"Assume the current time is 2131-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Can you tell me when patient 10020944 had their first stool microbiology test since 13 months ago?\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf.\nAssume the current time is 2131-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2131-03-09 13:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2131-03-09 13:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was patient {patient_id}'s [time_filter_exact1] {spec_name} microbiology test [time_filter_global1]?"
+  },
+  {
+    "question_id":"fe7e8800a8ef335ce9596217",
+    "question":"Has any medicine been prescribed to patient 10038933 since 5 months ago?",
+    "assumption":"Assume the current time is 2148-12-31 23:59:00.",
+    "question_with_context":"Question: Has any medicine been prescribed to patient 10038933 since 5 months ago?\nContext:\nPatient FHIR ID is 1ab119a5-aac8-5002-9d2f-b8ff69623387.\nAssume the current time is 2148-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed any medication [time_filter_global1]?"
+  },
+  {
+    "question_id":"7963b2f32402222a44a74bc2",
+    "question":"Was patient 10002428 to the er during their last hospital visit?",
+    "assumption":null,
+    "question_with_context":"Question: Was patient 10002428 to the er during their last hospital visit?\nContext:\nPatient FHIR ID is e1de99bc-3bc5-565e-9ee6-69675b9cc267.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been to an emergency room [time_filter_global1]?"
+  },
+  {
+    "question_id":"d8c4bcdab05c48a114af4957",
+    "question":"Calculate the total number of outputs from patient 10027602 since 06\/22\/2201.",
+    "assumption":"Assume the current time is 2201-12-31 23:59:00. I want the final output to be the sum of the retrieved results.",
+    "question_with_context":"Question: Calculate the total number of outputs from patient 10027602 since 06\/22\/2201.\nContext:\nPatient FHIR ID is e2beb281-c44f-579b-8211-a3749c549e92.\nAssume the current time is 2201-12-31 23:59:00. I want the final output to be the sum of the retrieved results.",
+    "true_answer":"[[42636]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[42636]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":null,
+    "recall":0.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the total volume of output that patient {patient_id} had [time_filter_global1]?"
+  },
+  {
+    "question_id":"efc169498c87c222d5b7020b",
+    "question":"When was the last stool microbial test done in patient 10002495 since 04\/2141?",
+    "assumption":"Assume the current time is 2141-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: When was the last stool microbial test done in patient 10002495 since 04\/2141?\nContext:\nPatient FHIR ID is f5efdf3f-5b53-5c9f-95a6-047275107c46.\nAssume the current time is 2141-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2141-05-22 21:29:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2141-05-22 21:29:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was patient {patient_id}'s [time_filter_exact1] {spec_name} microbiology test [time_filter_global1]?"
+  },
+  {
+    "question_id":"461b2614afff7dfabc033d6e",
+    "question":"Can you show the length in days of patient 10022041's last stay in the icu?",
+    "assumption":null,
+    "question_with_context":"Question: Can you show the length in days of patient 10022041's last stay in the icu?\nContext:\nPatient FHIR ID is 52462b6a-9b39-5460-9ee6-1a2d7a20394e.",
+    "true_answer":"[[1.89238426]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1.89238426]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"What was the [time_filter_exact1] length of ICU stay of patient {patient_id}?"
+  },
+  {
+    "question_id":"4ce7e0d7febc6b899fff7a21",
+    "question":"What was the change in platelet count in patient 10029484 second measured on the first hospital visit compared to the first value measured on the first hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the change in platelet count in patient 10029484 second measured on the first hospital visit compared to the first value measured on the first hospital visit?\nContext:\nPatient FHIR ID is 42f0ed8f-d744-5edb-a05d-8e011c1fbd64.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[-38.]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[-38.]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What is the change in the value of {lab_name} of patient {patient_id} from the [time_filter_exact2] value measured [time_filter_global2] compared to the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"da0d0d0112db58fa527f189f",
+    "question":"Tell me the number of times patient 10015931 had a lab test for osmolality, urine in 2176.",
+    "assumption":"Assume the current time is 2176-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Tell me the number of times patient 10015931 had a lab test for osmolality, urine in 2176.\nContext:\nPatient FHIR ID is f5a99b42-365c-5f7e-bcab-4fa33b3cc88e.\nAssume the current time is 2176-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Count the number of times that patient {patient_id} received a {lab_name} lab test [time_filter_global1]."
+  },
+  {
+    "question_id":"ba5d2c366e08023fec9bfbe5",
+    "question":"How many distinct drugs were prescribed to patient 10000032 since 10 months ago?",
+    "assumption":"Assume the current time is 2180-12-31 23:59:00.",
+    "question_with_context":"Question: How many distinct drugs were prescribed to patient 10000032 since 10 months ago?\nContext:\nPatient FHIR ID is 0a8eebfd-a352-522e-89f0-1d4a13abdebc.\nAssume the current time is 2180-12-31 23:59:00.",
+    "true_answer":"[[32]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[32]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Count the number of drugs patient {patient_id} were prescribed [time_filter_global1]."
+  },
+  {
+    "question_id":"bee55ba67d6da489306ff469",
+    "question":"Can you list the time when patient 10035185 was admitted to the hospital?",
+    "assumption":null,
+    "question_with_context":"Question: Can you list the time when patient 10035185 was admitted to the hospital?\nContext:\nPatient FHIR ID is dc332fb6-61f8-552e-8743-765d626f0a4e.",
+    "true_answer":"[['2120-05-12 12:53:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2120-05-12 12:53:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"List the hospital admission time of patient {patient_id} [time_filter_global1]."
+  },
+  {
+    "question_id":"da7b960f34b7f3185ea6d045",
+    "question":"What was the name of the medication that was first prescribed to patient 10029484 on their first hospital visit?",
+    "assumption":null,
+    "question_with_context":"Question: What was the name of the medication that was first prescribed to patient 10029484 on their first hospital visit?\nContext:\nPatient FHIR ID is 42f0ed8f-d744-5edb-a05d-8e011c1fbd64.",
+    "true_answer":"[['Insulin']\n ['Bag']\n ['Glucagon']\n ['Heparin']\n ['Insulin Human Regular']\n ['Magnesium Sulfate']\n ['Bisacodyl']\n ['Senna']\n ['Glucose Gel']\n ['Potassium Chloride Replacement (Critical Care and Oncology) ']\n ['Simvastatin']\n ['Acetaminophen']\n ['Dextrose 50%']\n ['0.9% Sodium Chloride']\n ['Sodium Chloride 0.9%']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Insulin']\n ['Bag']\n ['Glucagon']\n ['Heparin']\n ['Insulin Human Regular']\n ['Magnesium Sulfate']\n ['Bisacodyl']\n ['Senna']\n ['Glucose Gel']\n ['Potassium Chloride Replacement (Critical Care and Oncology) ']\n ['Simvastatin']\n ['Acetaminophen']\n ['Dextrose 50%']\n ['0.9% Sodium Chloride']\n ['Sodium Chloride 0.9%']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed [time_filter_global1]?"
+  },
+  {
+    "question_id":"6b48b47dea05709d8dddd909",
+    "question":"Was the calculated total co2 level of patient 10038933 last measured on the first hospital visit less than the second to last measurement on the first hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Was the calculated total co2 level of patient 10038933 last measured on the first hospital visit less than the second to last measurement on the first hospital visit?\nContext:\nPatient FHIR ID is 1ab119a5-aac8-5002-9d2f-b8ff69623387.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[0]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[0]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Is the value of {lab_name} of patient {patient_id} [time_filter_exact2] measured [time_filter_global2] [comparison] than the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"e157dcdbd534ede0dfd40a1f",
+    "question":"What was the name of the organism found in the last microbiological examination of patient 10027602's mini-bal since 01\/2201?",
+    "assumption":"Assume the current time is 2201-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the name of the organism found in the last microbiological examination of patient 10027602's mini-bal since 01\/2201?\nContext:\nPatient FHIR ID is e2beb281-c44f-579b-8211-a3749c549e92.\nAssume the current time is 2201-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['STAPH AUREUS COAG +']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['STAPH AUREUS COAG +']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the organism name found in the [time_filter_exact1] {spec_name} microbiology test of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"b8b17acef0f82e15a62e972b",
+    "question":"Has patient 10010471 been ordered bag, ipratropium-albuterol neb, or ferric gluconate in 05\/this year?",
+    "assumption":"Assume the current time is 2155-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Has patient 10010471 been ordered bag, ipratropium-albuterol neb, or ferric gluconate in 05\/this year?\nContext:\nPatient FHIR ID is df756e08-6ea8-5d69-b918-67911945f827.\nAssume the current time is 2155-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed {drug_name1}, {drug_name2}, or {drug_name3} [time_filter_global1]?"
+  },
+  {
+    "question_id":"f3d6d302751188c87c7c1304",
+    "question":"What was the last medication that was prescribed to patient 10004733 in 12\/this year through the iv route?",
+    "assumption":"Assume the current time is 2174-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the last medication that was prescribed to patient 10004733 in 12\/this year through the iv route?\nContext:\nPatient FHIR ID is 8d7b633e-0f92-5448-a56d-36c69210e860.\nAssume the current time is 2174-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Sodium Chloride 0.9%  Flush']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Sodium Chloride 0.9%  Flush']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"45892e6b5af0f6b70b5c1edd",
+    "question":"When was the first hospital discharge time for patient 10005866?",
+    "assumption":null,
+    "question_with_context":"Question: When was the first hospital discharge time for patient 10005866?\nContext:\nPatient FHIR ID is 0c2243d2-987b-5cbd-8eb1-170a80647693.",
+    "true_answer":"[['2146-06-09 16:45:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2146-06-09 16:45:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"When was the [time_filter_exact1] hospital discharge time of patient {patient_id}?"
+  },
+  {
+    "question_id":"2ddc5aa70252d046606081e2",
+    "question":"What organism was found in patient 10004733's first sputum test since 08\/2174?",
+    "assumption":"Assume the current time is 2174-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What organism was found in patient 10004733's first sputum test since 08\/2174?\nContext:\nPatient FHIR ID is 8d7b633e-0f92-5448-a56d-36c69210e860.\nAssume the current time is 2174-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['YEAST']\n ['PROTEUS MIRABILIS']\n ['STAPH AUREUS COAG +']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['YEAST']\n ['PROTEUS MIRABILIS']\n ['STAPH AUREUS COAG +']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the organism name found in the [time_filter_exact1] {spec_name} microbiology test of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"72692c9fe3d361f082e66556",
+    "question":"What was the drug that was prescribed to patient 10015860 for the last time on their last hospital visit via the po\/ng route?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the drug that was prescribed to patient 10015860 for the last time on their last hospital visit via the po\/ng route?\nContext:\nPatient FHIR ID is 1cf9e585-806c-513b-80af-4ca565a28231.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Calcium Acetate']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Calcium Acetate']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"2cdba5b8a95c49f552fbdf57",
+    "question":"What was patient 10004235's last hospital discharge time?",
+    "assumption":null,
+    "question_with_context":"Question: What was patient 10004235's last hospital discharge time?\nContext:\nPatient FHIR ID is 568cb149-804c-59e8-bdf5-816e8151cd22.",
+    "true_answer":"[['2196-06-22 13:30:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2196-06-22 13:30:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"When was the [time_filter_exact1] hospital discharge time of patient {patient_id}?"
+  },
+  {
+    "question_id":"61d76023e4eecb1aac307c96",
+    "question":"Count the number of hospital visits patient 10026354 had since 2119.",
+    "assumption":"Assume the current time is 2119-12-31 23:59:00.",
+    "question_with_context":"Question: Count the number of hospital visits patient 10026354 had since 2119.\nContext:\nPatient FHIR ID is c3412a5f-f8b9-57d2-9c70-53e3e40c91f0.\nAssume the current time is 2119-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Count the number of hospital visits of patient {patient_id} [time_filter_global1]."
+  },
+  {
+    "question_id":"310609c75ba9429428209b11",
+    "question":"What was the length of stay in days for patient 10002495 during the first icu stay?",
+    "assumption":null,
+    "question_with_context":"Question: What was the length of stay in days for patient 10002495 during the first icu stay?\nContext:\nPatient FHIR ID is f5efdf3f-5b53-5c9f-95a6-047275107c46.",
+    "true_answer":"[[5.08751157]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[5.08751157]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"What was the [time_filter_exact1] length of ICU stay of patient {patient_id}?"
+  },
+  {
+    "question_id":"470175d0ccd7f8d9a81e4c14",
+    "question":"Has patient 10038999 undergone the drainage of left pleural cavity, percutaneous approach, diagnostic throughout this year?",
+    "assumption":"Assume the current time is 2131-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Has patient 10038999 undergone the drainage of left pleural cavity, percutaneous approach, diagnostic throughout this year?\nContext:\nPatient FHIR ID is 5f3dcdb5-bd27-58f5-b990-859b6bcc2d73.\nAssume the current time is 2131-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Procedure}",
+    "template":"Has_verb patient {patient_id} received a {procedure_name} procedure [time_filter_global1]?"
+  },
+  {
+    "question_id":"5da6b605b949e3c4c068537e",
+    "question":"When did patient 10039831 first receive a mrsa screen microbiological test in 12\/2115?",
+    "assumption":"Assume the current time is 2115-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: When did patient 10039831 first receive a mrsa screen microbiological test in 12\/2115?\nContext:\nPatient FHIR ID is 752d15e2-bd27-52ed-b055-ed79edb86aba.\nAssume the current time is 2115-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2115-12-28 16:21:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2115-12-28 16:21:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was patient {patient_id}'s [time_filter_exact1] {spec_name} microbiology test [time_filter_global1]?"
+  },
+  {
+    "question_id":"6e592987e710b1b2fcd180e0",
+    "question":"What's the red blood cells change of patient 10009628 last measured on the last hospital visit compared to the first value measured on the last hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What's the red blood cells change of patient 10009628 last measured on the last hospital visit compared to the first value measured on the last hospital visit?\nContext:\nPatient FHIR ID is 51d2190c-cc46-56c5-b2ea-363895cbea75.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[-1.59]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[-1.59]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What is the change in the value of {lab_name} of patient {patient_id} from the [time_filter_exact2] value measured [time_filter_global2] compared to the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"0a5e5b2f22a73ebf9ddd7a3a",
+    "question":"When was the last hospital discharge of patient 10025463?",
+    "assumption":null,
+    "question_with_context":"Question: When was the last hospital discharge of patient 10025463?\nContext:\nPatient FHIR ID is 28776290-4349-56d3-8c13-adc554feabb8.",
+    "true_answer":"[['2137-10-09 15:30:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2137-10-09 15:30:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"When was the [time_filter_exact1] hospital discharge time of patient {patient_id}?"
+  },
+  {
+    "question_id":"a3fbabc4125bd38ac2aed4db",
+    "question":"Has patient 10039831 been given any drugs since 08\/2115?",
+    "assumption":"Assume the current time is 2115-12-31 23:59:00.",
+    "question_with_context":"Question: Has patient 10039831 been given any drugs since 08\/2115?\nContext:\nPatient FHIR ID is 752d15e2-bd27-52ed-b055-ed79edb86aba.\nAssume the current time is 2115-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed any medication [time_filter_global1]?"
+  },
+  {
+    "question_id":"1c752280e681b6e8e598bdae",
+    "question":"When was the last time that patient 10021312 has received a red blood cells lab test during their last hospital encounter?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: When was the last time that patient 10021312 has received a red blood cells lab test during their last hospital encounter?\nContext:\nPatient FHIR ID is e7e213ac-81c0-5c7f-8d57-81519132353e.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2113-09-20 07:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2113-09-20 07:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} received a {lab_name} lab test [time_filter_global1]?"
+  },
+  {
+    "question_id":"60c25b9b360a4037bd94de94",
+    "question":"When was the last time that patient 10027602 has had the maximum diastolic blood pressure in their last icu stay?",
+    "assumption":"Search for 'Arterial Blood Pressure diastolic' to find diastolic blood pressure.",
+    "question_with_context":"Question: When was the last time that patient 10027602 has had the maximum diastolic blood pressure in their last icu stay?\nContext:\nPatient FHIR ID is e2beb281-c44f-579b-8211-a3749c549e92.\nSearch for 'Arterial Blood Pressure diastolic' to find diastolic blood pressure.",
+    "true_answer":"[['2201-12-11 20:30:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2201-12-11 20:30:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} had the [sort] {vital_name} [time_filter_global1]?"
+  },
+  {
+    "question_id":"c3ad5487d2580375d41c2e06",
+    "question":"When was the first time that patient 10008287 had a maximum spo2?",
+    "assumption":"Search for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "question_with_context":"Question: When was the first time that patient 10008287 had a maximum spo2?\nContext:\nPatient FHIR ID is 5ddeb201-5de6-5177-a116-fa82ce8ad2f2.\nSearch for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "true_answer":"[['2145-09-28 21:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2145-09-28 21:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} had the [sort] {vital_name} [time_filter_global1]?"
+  },
+  {
+    "question_id":"accce2ad12559dd458516192",
+    "question":"What was the total or urine output of patient 10035185 in the first icu stay?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace. I want the final output to be the sum of the retrieved results.",
+    "question_with_context":"Question: What was the total or urine output of patient 10035185 in the first icu stay?\nContext:\nPatient FHIR ID is dc332fb6-61f8-552e-8743-765d626f0a4e.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace. I want the final output to be the sum of the retrieved results.",
+    "true_answer":"[[800]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[800]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the total volume of {output_name} output that patient {patient_id} had [time_filter_global1]?"
+  },
+  {
+    "question_id":"73482639c89e793869246809",
+    "question":"What was the drug that was first prescribed to patient 10029291 via the im route?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the drug that was first prescribed to patient 10029291 via the im route?\nContext:\nPatient FHIR ID is 7ec7078a-0593-5a99-9862-ebbff47fd1c5.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Influenza Vaccine Quadrivalent']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Influenza Vaccine Quadrivalent']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"c8c5c2ee11a8da094f25c3bc",
+    "question":"What was the last dose of ondansetron that patient 10025612 was prescribed during the first hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace. I want to use the dose_val_rx column for the dose of any medication.",
+    "question_with_context":"Question: What was the last dose of ondansetron that patient 10025612 was prescribed during the first hospital visit?\nContext:\nPatient FHIR ID is f572075b-186b-5565-b2d4-1567fe4f925c.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace. I want to use the dose_val_rx column for the dose of any medication.",
+    "true_answer":"[['4']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['4']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the dose of {drug_name} that patient {patient_id} was [time_filter_exact1] prescribed [time_filter_global1]?"
+  },
+  {
+    "question_id":"333d0beec3e1c8b7b38dc15e",
+    "question":"Has patient 10021487 been given a test on bilirubin, total, body fluid in 2116?",
+    "assumption":"Assume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Has patient 10021487 been given a test on bilirubin, total, body fluid in 2116?\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Has_verb patient {patient_id} received a {lab_name} lab test [time_filter_global1]?"
+  },
+  {
+    "question_id":"0e38c978a69e475449c84fee",
+    "question":"What's the gender of patient 10037975?",
+    "assumption":null,
+    "question_with_context":"Question: What's the gender of patient 10037975?\nContext:\nPatient FHIR ID is 837b0984-f3bf-5076-baf5-b727decb4bea.",
+    "true_answer":"[['M']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['M']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Patient}",
+    "template":"What is the gender of patient {patient_id}?"
+  },
+  {
+    "question_id":"ce3af199fd7438f9504a0ed5",
+    "question":"What was the name of the medication that was first prescribed to patient 10010471 since 12\/2155?",
+    "assumption":"Assume the current time is 2155-12-31 23:59:00.",
+    "question_with_context":"Question: What was the name of the medication that was first prescribed to patient 10010471 since 12\/2155?\nContext:\nPatient FHIR ID is df756e08-6ea8-5d69-b918-67911945f827.\nAssume the current time is 2155-12-31 23:59:00.",
+    "true_answer":"[['Aspirin']\n ['Nephrocaps']\n ['Omeprazole']\n ['Levothyroxine Sodium']\n ['Metoprolol Tartrate']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Aspirin']\n ['Nephrocaps']\n ['Omeprazole']\n ['Levothyroxine Sodium']\n ['Metoprolol Tartrate']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed [time_filter_global1]?"
+  },
+  {
+    "question_id":"fa8dc90654adb35a8f98e8e2",
+    "question":"Patient 10005817, when was your last mrsa screen microbiology test since 10\/2132?",
+    "assumption":"Assume the current time is 2132-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Patient 10005817, when was your last mrsa screen microbiology test since 10\/2132?\nContext:\nPatient FHIR ID is a2605b15-4f1b-5839-b4ce-fb7a6bc1005f.\nAssume the current time is 2132-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2132-12-15 14:40:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2132-12-15 14:40:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was patient {patient_id}'s [time_filter_exact1] {spec_name} microbiology test [time_filter_global1]?"
+  },
+  {
+    "question_id":"0266d6e5d007484e57bf12d6",
+    "question":"What was the name of the drug that was first prescribed to patient 10020944 through the iv drip route?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the name of the drug that was first prescribed to patient 10020944 through the iv drip route?\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Midazolam']\n ['Fentanyl Citrate']\n ['0.9% Sodium Chloride']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Midazolam']\n ['Fentanyl Citrate']\n ['0.9% Sodium Chloride']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"2b28101243e3c66e8678625b",
+    "question":"How many times did patient 10021938 have an icu admission in 2181?",
+    "assumption":"Assume the current time is 2181-12-31 23:59:00.",
+    "question_with_context":"Question: How many times did patient 10021938 have an icu admission in 2181?\nContext:\nPatient FHIR ID is af0e5009-d87d-52a8-ac8a-676e471c41f1.\nAssume the current time is 2181-12-31 23:59:00.",
+    "true_answer":"[[2]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[2]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Count the number of ICU visits of patient {patient_id} [time_filter_global1]."
+  },
+  {
+    "question_id":"672d81cda5b780896726e4f2",
+    "question":"When was patient 10015860's respiratory rate less than 21.0 for the first time since 06\/06\/2186?",
+    "assumption":"Assume the current time is 2186-12-31 23:59:00.",
+    "question_with_context":"Question: When was patient 10015860's respiratory rate less than 21.0 for the first time since 06\/06\/2186?\nContext:\nPatient FHIR ID is 1cf9e585-806c-513b-80af-4ca565a28231.\nAssume the current time is 2186-12-31 23:59:00.",
+    "true_answer":"[['2186-09-15 18:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2186-09-15 18:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that the {vital_name} of patient {patient_id} was [comparison] than {vital_value} [time_filter_global1]?"
+  },
+  {
+    "question_id":"33c6e26e755a5e0efb3a25b9",
+    "question":"During the first hospital visit, was patient 10019568 in the emergency room?",
+    "assumption":null,
+    "question_with_context":"Question: During the first hospital visit, was patient 10019568 in the emergency room?\nContext:\nPatient FHIR ID is 88fcbf73-7d80-52ae-8f11-ee73c71df69b.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been to an emergency room [time_filter_global1]?"
+  },
+  {
+    "question_id":"c8a2241d70df2c163edad761",
+    "question":"What was patient 10039997's last value of the heart rate since 08\/13\/2134?",
+    "assumption":"Assume the current time is 2134-12-31 23:59:00.",
+    "question_with_context":"Question: What was patient 10039997's last value of the heart rate since 08\/13\/2134?\nContext:\nPatient FHIR ID is b9a9ae7b-2455-59fe-938d-ce19ef360dd1.\nAssume the current time is 2134-12-31 23:59:00.",
+    "true_answer":"[[91.]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[91.]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the [time_filter_exact1] measured {vital_name} of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"3b9849548e56c59f768d5447",
+    "question":"Tell me the minimum respiratory rate in patient 10021118 in the first icu visit.",
+    "assumption":null,
+    "question_with_context":"Question: Tell me the minimum respiratory rate in patient 10021118 in the first icu visit.\nContext:\nPatient FHIR ID is b7b92f05-c913-5a94-9a06-7b015e838f14.",
+    "true_answer":"[[5.]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[5.]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"What was the [agg_function] {vital_name} of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"163f4af47f19becb80903c30",
+    "question":"How many distinct medications were prescribed to patient 10035185 since 8 months ago?",
+    "assumption":"Assume the current time is 2120-12-31 23:59:00.",
+    "question_with_context":"Question: How many distinct medications were prescribed to patient 10035185 since 8 months ago?\nContext:\nPatient FHIR ID is dc332fb6-61f8-552e-8743-765d626f0a4e.\nAssume the current time is 2120-12-31 23:59:00.",
+    "true_answer":"[[48]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[48]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Count the number of drugs patient {patient_id} were prescribed [time_filter_global1]."
+  },
+  {
+    "question_id":"870ff7dd4c46ed086c2c0376",
+    "question":"Calculate patient 10007928's length of stay in days for the first icu stay.",
+    "assumption":null,
+    "question_with_context":"Question: Calculate patient 10007928's length of stay in days for the first icu stay.\nContext:\nPatient FHIR ID is 74a2fd87-885b-5eca-9f8b-9141915dba51.",
+    "true_answer":"[[2.85966435]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[2.85966435]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"What was the [time_filter_exact1] length of ICU stay of patient {patient_id}?"
+  },
+  {
+    "question_id":"a96ef9e34778c695552e52c6",
+    "question":"What is the sex of patient 10010471?",
+    "assumption":null,
+    "question_with_context":"Question: What is the sex of patient 10010471?\nContext:\nPatient FHIR ID is df756e08-6ea8-5d69-b918-67911945f827.",
+    "true_answer":"[['F']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['F']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Patient}",
+    "template":"What is the gender of patient {patient_id}?"
+  },
+  {
+    "question_id":"1183bcefba1a2e8f38f90e8e",
+    "question":"What amount of heparin was prescribed to patient 10021666?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace. When searching for heparin, use the prescriptions records. I want the final output to be the sum of the retrieved results. I want to use the dose_val_rx column for the dose of any medication.",
+    "question_with_context":"Question: What amount of heparin was prescribed to patient 10021666?\nContext:\nPatient FHIR ID is 22a3e422-663a-561c-b305-a0c04bf42235.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace. When searching for heparin, use the prescriptions records. I want the final output to be the sum of the retrieved results. I want to use the dose_val_rx column for the dose of any medication.",
+    "true_answer":"[[5000]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[5000]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the total amount of dose of {drug_name} that patient {patient_id} were prescribed [time_filter_global1]?"
+  },
+  {
+    "question_id":"2ace025c677add406539f6bd",
+    "question":"Is there any medication that patient 10039708 has received since 11\/2138?",
+    "assumption":"Assume the current time is 2138-12-31 23:59:00.",
+    "question_with_context":"Question: Is there any medication that patient 10039708 has received since 11\/2138?\nContext:\nPatient FHIR ID is 8e77dd0b-932d-5790-9ba6-5c6df8434457.\nAssume the current time is 2138-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Has_verb patient {patient_id} been prescribed any medication [time_filter_global1]?"
+  },
+  {
+    "question_id":"24d90e86a7032d40c367258d",
+    "question":"When did patient 10003046 last have their maximum spo2 in the last icu stay?",
+    "assumption":"Search for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "question_with_context":"Question: When did patient 10003046 last have their maximum spo2 in the last icu stay?\nContext:\nPatient FHIR ID is a3a12d01-dc21-565b-89e2-da60e7fc80dc.\nSearch for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "true_answer":"[['2154-01-03 18:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2154-01-03 18:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that patient {patient_id} had the [sort] {vital_name} [time_filter_global1]?"
+  },
+  {
+    "question_id":"224e861c8a991fe5103027e4",
+    "question":"Was patient 10020944 to the emergency room on their first hospital visit?",
+    "assumption":null,
+    "question_with_context":"Question: Was patient 10020944 to the emergency room on their first hospital visit?\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been to an emergency room [time_filter_global1]?"
+  },
+  {
+    "question_id":"b462e1aa1b901782d9358530",
+    "question":"Has patient 10038999 got a potassium, whole blood laboratory test?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Has patient 10038999 got a potassium, whole blood laboratory test?\nContext:\nPatient FHIR ID is 5f3dcdb5-bd27-58f5-b990-859b6bcc2d73.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Has_verb patient {patient_id} received a {lab_name} lab test [time_filter_global1]?"
+  },
+  {
+    "question_id":"eb857cd3f9ec24928e8c1674",
+    "question":"When was the first time patient 10018081 spo2 was measured greater than 98.0 yesterday.",
+    "assumption":"Assume the current time is 2133-12-31 23:59:00. Search for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "question_with_context":"Question: When was the first time patient 10018081 spo2 was measured greater than 98.0 yesterday.\nContext:\nPatient FHIR ID is dd2bf984-33c3-5874-8f68-84113327877e.\nAssume the current time is 2133-12-31 23:59:00. Search for 'O2 saturation pulseoxymetry' to find SpO2.",
+    "true_answer":"[['2133-12-30 12:00:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2133-12-30 12:00:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] time that the {vital_name} of patient {patient_id} was [comparison] than {vital_value} [time_filter_global1]?"
+  },
+  {
+    "question_id":"2b35fcda321bd6bbe4114dd2",
+    "question":"Is patient 10018423's respiratory rate second measured on the last icu visit greater than the first value measured on the last icu visit?",
+    "assumption":null,
+    "question_with_context":"Question: Is patient 10018423's respiratory rate second measured on the last icu visit greater than the first value measured on the last icu visit?\nContext:\nPatient FHIR ID is bbad4581-d089-54a7-b7a0-8d986c5fb5ec.",
+    "true_answer":"[[0]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[0]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Is the {vital_name} of patient {patient_id} [time_filter_exact2] measured [time_filter_global2] [comparison] than the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"c73dd80145bee718f2bf509b",
+    "question":"Has patient 10005909 come to the hospital since 2144?",
+    "assumption":"Assume the current time is 2144-12-31 23:59:00.",
+    "question_with_context":"Question: Has patient 10005909 come to the hospital since 2144?\nContext:\nPatient FHIR ID is 158f3a39-e3d7-5e7a-93aa-57af894aadd9.\nAssume the current time is 2144-12-31 23:59:00.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"Has_verb patient {patient_id} been admitted to the hospital [time_filter_global1]?"
+  },
+  {
+    "question_id":"6f8ec1a440771aa4151d974e",
+    "question":"What was the drug that was prescribed to patient 10020740 for the last time in 03\/2150 via the po route?",
+    "assumption":"Assume the current time is 2150-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the drug that was prescribed to patient 10020740 for the last time in 03\/2150 via the po route?\nContext:\nPatient FHIR ID is 8adbf3e4-47ff-561e-b1b6-746ee32e056d.\nAssume the current time is 2150-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Zolpidem Tartrate']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Zolpidem Tartrate']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"c9d8cdde8cb8a16012cdc065",
+    "question":"What was the drug that was last prescribed to patient 10019568 via the ivpca route in the first hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the drug that was last prescribed to patient 10019568 via the ivpca route in the first hospital visit?\nContext:\nPatient FHIR ID is 88fcbf73-7d80-52ae-8f11-ee73c71df69b.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['0.9% Sodium Chloride']\n ['HYDROmorphone']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['0.9% Sodium Chloride']\n ['HYDROmorphone']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"d4b6c0167cad9291a4e1dbec",
+    "question":"Is the value of troponin t in patient 10007058 from the last measurement on the first hospital visit greater than its second to last measurement on the first hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Is the value of troponin t in patient 10007058 from the last measurement on the first hospital visit greater than its second to last measurement on the first hospital visit?\nContext:\nPatient FHIR ID is 94abdf17-f13a-5eae-aac0-eca407bbfadd.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Is the value of {lab_name} of patient {patient_id} [time_filter_exact2] measured [time_filter_global2] [comparison] than the [time_filter_exact1] value measured [time_filter_global1]?"
+  },
+  {
+    "question_id":"dbadc610a502fc0a6c69d44e",
+    "question":"How was patient 10039997 admitted in terms of admission type for the last time at the hospital?",
+    "assumption":null,
+    "question_with_context":"Question: How was patient 10039997 admitted in terms of admission type for the last time at the hospital?\nContext:\nPatient FHIR ID is b9a9ae7b-2455-59fe-938d-ce19ef360dd1.",
+    "true_answer":"[['OBSERVATION ADMIT']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['OBSERVATION ADMIT']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"What was the [time_filter_exact1] hospital admission type of patient {patient_id}?"
+  },
+  {
+    "question_id":"8e40479dcfc63f5443fa3003",
+    "question":"When did patient 10006053 have a lab test for the last time since 01\/2111?",
+    "assumption":"Assume the current time is 2111-12-31 23:59:00.",
+    "question_with_context":"Question: When did patient 10006053 have a lab test for the last time since 01\/2111?\nContext:\nPatient FHIR ID is a7bbf9a2-f7fe-5815-a637-fa59bd70b374.\nAssume the current time is 2111-12-31 23:59:00.",
+    "true_answer":"[['2111-11-15 12:13:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2111-11-15 12:13:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was the [time_filter_exact1] lab test of patient {patient_id} [time_filter_global1]?"
+  },
+  {
+    "question_id":"44f2c9be4fc4e3268e1c8ba0",
+    "question":"What was the last time of patient 10019385 staph aureus swab microbiology test since 02\/2180?",
+    "assumption":"Assume the current time is 2180-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the last time of patient 10019385 staph aureus swab microbiology test since 02\/2180?\nContext:\nPatient FHIR ID is c0d83ad6-0b65-5fd6-b241-f50cf552232c.\nAssume the current time is 2180-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['2180-02-17 12:46:00']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['2180-02-17 12:46:00']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"When was patient {patient_id}'s [time_filter_exact1] {spec_name} microbiology test [time_filter_global1]?"
+  },
+  {
+    "question_id":"c8b66e1569afc7477b2048fb",
+    "question":"What was the last drug that patient 10019917 had been prescribed via the sc route on the first hospital encounter?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: What was the last drug that patient 10019917 had been prescribed via the sc route on the first hospital encounter?\nContext:\nPatient FHIR ID is e232ee4d-3042-51c6-b730-a79eb8579d42.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[['Epoetin Alfa']]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[['Epoetin Alfa']]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?"
+  },
+  {
+    "question_id":"9db928d9e5f6893e61f4f006",
+    "question":"In 07\/this year, how many unique drugs were prescribed to patient 10007818?",
+    "assumption":"Assume the current time is 2146-12-31 23:59:00.",
+    "question_with_context":"Question: In 07\/this year, how many unique drugs were prescribed to patient 10007818?\nContext:\nPatient FHIR ID is 73fb53d8-f1fa-53cd-a25c-2314caccbb99.\nAssume the current time is 2146-12-31 23:59:00.",
+    "true_answer":"[[31]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[31]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"Count the number of drugs patient {patient_id} were prescribed [time_filter_global1]."
+  },
+  {
+    "question_id":"6f8a9ea4d83dea4c52af5a4b",
+    "question":"Was patient 10004422 on their first hospital visit given a mchc lab test?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "question_with_context":"Question: Was patient 10004422 on their first hospital visit given a mchc lab test?\nContext:\nPatient FHIR ID is 4c48ec6f-716c-5bfd-8cee-b9a6b7c6c765.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "true_answer":"[[1]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[1]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Observation}",
+    "template":"Has_verb patient {patient_id} received a {lab_name} lab test [time_filter_global1]?"
+  },
+  {
+    "question_id":"7ea5b7b4bc12cad8a4e74fdc",
+    "question":"What was the total dose of insulin human regular prescribed to patient 10019172 during the last hospital visit?",
+    "assumption":"When searching for values in the database, account for all variations in letter case and surrounding whitespace. I want the final output to be the sum of the retrieved results. I want to use the dose_val_rx column for the dose of any medication.",
+    "question_with_context":"Question: What was the total dose of insulin human regular prescribed to patient 10019172 during the last hospital visit?\nContext:\nPatient FHIR ID is 76202c51-1b9d-5cc2-a7bc-3dfb2ac3ab32.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace. I want the final output to be the sum of the retrieved results. I want to use the dose_val_rx column for the dose of any medication.",
+    "true_answer":"[[100]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[100]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Medication, MedicationRequest}",
+    "template":"What was the total amount of dose of {drug_name} that patient {patient_id} were prescribed [time_filter_global1]?"
+  },
+  {
+    "question_id":"adac729f5e8b6d9ceaf2e454",
+    "question":"Tell me the length of time in days for patient 10010471's first stay in the icu.",
+    "assumption":null,
+    "question_with_context":"Question: Tell me the length of time in days for patient 10010471's first stay in the icu.\nContext:\nPatient FHIR ID is df756e08-6ea8-5d69-b918-67911945f827.",
+    "true_answer":"[[4.90715278]]",
+    "agent_answer":null,
+    "answer_correctness":0,
+    "trace":[
+
+    ],
+    "true_answer_extracted":"[[4.90715278]]",
+    "agent_answer_normalized":"question answered",
+    "usage":null,
+    "precision":1.0,
+    "recall":1.0,
+    "true_fhir_resource_types":"{Encounter}",
+    "template":"What was the [time_filter_exact1] length of ICU stay of patient {patient_id}?"
+  }
+]

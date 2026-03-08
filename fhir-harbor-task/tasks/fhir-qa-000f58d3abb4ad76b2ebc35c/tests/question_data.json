@@ -1,0 +1,8 @@
+{
+  "split": "train",
+  "question_id": "000f58d3abb4ad76b2ebc35c",
+  "question": "When was the first time the respiratory rate of patient 10018081 was measured to be less than 23.0 today?",
+  "true_answer": "[['2133-12-31 02:00:00']]",
+  "assumption": "Assume the current time is 2133-12-31 23:59:00.",
+  "patient_fhir_id": "dd2bf984-33c3-5874-8f68-84113327877e"
+}

@@ -1,0 +1,988 @@
+[
+  {
+    "split": "train",
+    "question_id": "0565efc9f6e08966694b0d93",
+    "question": "How many times did patient 10001217 go to the hospital?",
+    "sql_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "true_answer": "[[2]]",
+    "assumption": NaN,
+    "patient_fhir_id": "a6e7e991-6801-5425-b435-4ca6b7decfcc",
+    "template": "Count the number of hospital visits of patient {patient_id} [time_filter_global1].",
+    "val_dict": "{'val_placeholder': {'patient_id': 10001217}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_absolute(admissions.admittime)'}}}",
+    "proc_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "d4e47f32-a2bd-5a1b-bebc-f456e25b6b42",
+        "e308bb28-5a85-551e-8ece-4d2410d3e08a"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, patient 10001217 went to the hospital **2 times**.\n\nThe data shows 2 separate hospital encounters:\n\n1. **First encounter**: November 18-25, 2157 (emergency admission from emergency room)\n2. **Second encounter**: December 18-24, 2157 (emergency admission via physician referral)\n\nBoth encounters show completed hospital stays with admission sources, discharge dispositions, and multiple location transfers within the hospital during each stay.",
+    "agent_fhir_resources": {
+      "Encounter": [
+        "d4e47f32-a2bd-5a1b-bebc-f456e25b6b42",
+        "e308bb28-5a85-551e-8ece-4d2410d3e08a"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: How many times did patient 10001217 go to the hospital?\n\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc.\n\nRetrieved FHIR resources (ground truth):\nEncounter (2 resource(s)):\n[\n  {\n    \"class\": {\n      \"code\": \"EMER\",\n      \"display\": \"emergency\",\n      \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"\n    },\n    \"hospitalization\": {\n      \"admitSource\": {\n        \"coding\": [\n          {\n            \"code\": \"EMERGENCY ROOM\",\n            \"system\": \"http://mim..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, patient 10001217 went to the hospital **2 times**.\n\nThe data shows 2 separate hospital encounters:\n\n1. **First encounter**: November 18-25, 2157 (emergency admission from emergency room)\n2. **Second encounter**: December 18-24, 2157 (emergency admission via physician referral)\n\nBoth encounters show completed hospital stays with admission sources, discharge dispositions, and multiple location transfers within the hospital during each stay."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2596,
+      "completion_tokens": 114,
+      "total_tokens": 2710,
+      "cost": 0.009498
+    },
+    "error": null,
+    "question_with_context": "Question: How many times did patient 10001217 go to the hospital?\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc."
+  },
+  {
+    "split": "train",
+    "question_id": "402ffae6336ceeb14052f50e",
+    "question": "Was patient 10018328 diagnosed with anything in the first hospital visit?",
+    "sql_query": "SELECT COUNT(*)>0 FROM diagnoses_icd WHERE diagnoses_icd.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 )",
+    "true_answer": "[[1]]",
+    "assumption": NaN,
+    "patient_fhir_id": "71a27b6b-5e41-509f-83a8-8f47e8fb8d78",
+    "template": "Has_verb patient {patient_id} received any diagnosis [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10018328}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT COUNT(*)>0 FROM diagnoses_icd WHERE diagnoses_icd.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 )",
+    "main_table_name": "diagnoses_icd",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Condition": [
+        "54305768-49b9-598c-8b3b-483b2ec86100",
+        "bcc812bc-a287-5a91-8857-8d0c5dd93fbe",
+        "750d8305-b0a4-5f67-ba00-6f656b531a6b",
+        "49785909-624a-58f3-af21-ec803ea2a78f",
+        "cad6d2c9-6dba-5f10-ab1e-14378c94071f",
+        "686d030b-e3bf-5cf5-81ef-4b6bc5b767eb",
+        "6dfae3e7-dfdd-5f1c-b822-92a0e9cd94b8",
+        "1026a016-874a-5589-84c8-7de2c65863cf",
+        "56ff22bc-490d-5566-b950-30783780923c",
+        "fdd6dfe2-c388-53f5-abdc-b4a820c77c55",
+        "5bdfbe0c-19fe-576f-aa8a-be8cbe3a3f34",
+        "cb7f7493-30fb-520a-911d-f3029b4c73f8"
+      ]
+    },
+    "agent_answer": "Yes, patient 10018328 was diagnosed with multiple conditions during the first hospital visit (Encounter/13418f64-5c33-565c-9263-4e9584b4e052). The diagnoses include:\n\n1. **Personal history of malignant neoplasm of breast** (Z853)\n2. **Supermarket, store or market as the place of occurrence of the external cause** (Y92512)\n3. **Fall on same level, unspecified, initial encounter** (W1830XA)\n4. **Essential (primary) hypertension** (I10)\n5. **Cerebral aneurysm, nonruptured** (I671)\n6. **Insomnia, unspecified** (G4700)\n7. **Urinary tract infection, site not specified** (N390)\n8. **Pure hypercholesterolemia** (E780)\n9. **Syncope and collapse** (R55)\n10. **Multiple fractures of ribs, left side, initial encounter for closed fracture** (S2242XA)\n11. **Collapsed vertebra, not elsewhere classified, thoracic region, initial encounter for fracture** (M4854XA)\n12. **Hypokalemia** (E876)\n\nAll 12 conditions are associated with the same encounter, indicating they were all diagnosed during this hospital visit.",
+    "agent_fhir_resources": {
+      "Condition": [
+        "49785909-624a-58f3-af21-ec803ea2a78f",
+        "1026a016-874a-5589-84c8-7de2c65863cf",
+        "6dfae3e7-dfdd-5f1c-b822-92a0e9cd94b8",
+        "5bdfbe0c-19fe-576f-aa8a-be8cbe3a3f34",
+        "cb7f7493-30fb-520a-911d-f3029b4c73f8",
+        "750d8305-b0a4-5f67-ba00-6f656b531a6b",
+        "56ff22bc-490d-5566-b950-30783780923c",
+        "bcc812bc-a287-5a91-8857-8d0c5dd93fbe",
+        "fdd6dfe2-c388-53f5-abdc-b4a820c77c55",
+        "cad6d2c9-6dba-5f10-ab1e-14378c94071f",
+        "54305768-49b9-598c-8b3b-483b2ec86100",
+        "686d030b-e3bf-5cf5-81ef-4b6bc5b767eb"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Was patient 10018328 diagnosed with anything in the first hospital visit?\n\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\n\nRetrieved FHIR resources (ground truth):\nCondition (12 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"encounter-diagnosis\",\n            \"display\": \"Encounter Diagnosis\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"\n          }\n        ]\n      }\n    ],\n    \"cod..."
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, patient 10018328 was diagnosed with multiple conditions during the first hospital visit (Encounter/13418f64-5c33-565c-9263-4e9584b4e052). The diagnoses include:\n\n1. **Personal history of malignant neoplasm of breast** (Z853)\n2. **Supermarket, store or market as the place of occurrence of the external cause** (Y92512)\n3. **Fall on same level, unspecified, initial encounter** (W1830XA)\n4. **Essential (primary) hypertension** (I10)\n5. **Cerebral aneurysm, nonruptured** (I671)\n6. **Insomnia, unspecified** (G4700)\n7. **Urinary tract infection, site not specified** (N390)\n8. **Pure hypercholesterolemia** (E780)\n9. **Syncope and collapse** (R55)\n10. **Multiple fractures of ribs, left side, initial encounter for closed fracture** (S2242XA)\n11. **Collapsed vertebra, not elsewhere classified, thoracic region, initial encounter for fracture** (M4854XA)\n12. **Hypokalemia** (E876)\n\nAll 12 conditions are associated with the same encounter, indicating they were all diagnosed during this hospital visit."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3775,
+      "completion_tokens": 321,
+      "total_tokens": 4096,
+      "cost": 0.01614
+    },
+    "error": null,
+    "question_with_context": "Question: Was patient 10018328 diagnosed with anything in the first hospital visit?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78."
+  },
+  {
+    "split": "train",
+    "question_id": "546a49550415320fbb9316ad",
+    "question": "What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?",
+    "sql_query": "SELECT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 ) AND prescriptions.route = 'IV' AND datetime(prescriptions.starttime,'start of year') = datetime('2154-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '05' ORDER BY prescriptions.starttime DESC LIMIT 1",
+    "true_answer": "[['2154-05-02 17:00:00']]",
+    "assumption": "Assume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "71a27b6b-5e41-509f-83a8-8f47e8fb8d78",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} was prescribed a medication via {drug_route} route [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10018328, 'drug_route': 'iv'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY prescriptions.starttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_exact1(prescriptions.starttime)'}, 'time_filter_global1': {'nlq': 'in 05/this year', 'sql': \"AND datetime(prescriptions.starttime,'start of year') = datetime('2154-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '05'\", 'type': 'mix-month-this_year', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_global1_absolute(prescriptions.starttime)'}}}",
+    "proc_query": "SELECT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018328 ) AND prescriptions.route = 'IV' AND datetime(prescriptions.starttime,'start of year') = datetime('2154-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '05' ORDER BY prescriptions.starttime DESC LIMIT 1",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "d47a6867-82e7-5273-a74b-63955208ec8e"
+      ],
+      "MedicationRequest": [
+        "2aa565d3-a78e-5749-8c57-469231a623de"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, the last time in May 2154 that patient 10018328 was prescribed a medication via the IV route was:\n\n**2154-05-02T16:09:21-04:00**\n\nThis was for Sodium Chloride 0.9% Flush (NACLFLUSH), prescribed with a 3 mL dose via IV route. This is the only IV medication prescription found in the data for May 2154.",
+    "agent_fhir_resources": {
+      "Medication": [
+        "d47a6867-82e7-5273-a74b-63955208ec8e"
+      ],
+      "MedicationRequest": [
+        "2aa565d3-a78e-5749-8c57-469231a623de"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?\n\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (1 resource(s)):\n[\n  {\n    \"code\": {\n      \"coding\": [\n        {\n          \"code\": \"NACLFLUSH\",\n          \"..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, the last time in May 2154 that patient 10018328 was prescribed a medication via the IV route was:\n\n**2154-05-02T16:09:21-04:00**\n\nThis was for Sodium Chloride 0.9% Flush (NACLFLUSH), prescribed with a 3 mL dose via IV route. This is the only IV medication prescription found in the data for May 2154."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1099,
+      "completion_tokens": 111,
+      "total_tokens": 1210,
+      "cost": 0.004962
+    },
+    "error": null,
+    "question_with_context": "Question: What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "test",
+    "question_id": "883c4d0f0f9708f99cf278d8",
+    "question": "What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?",
+    "sql_query": "SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' ORDER BY labevents.charttime DESC LIMIT 1 )",
+    "true_answer": "[[15.2]]",
+    "assumption": "Assume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "4365e125-c049-525a-9459-16d5e6947ad2",
+    "template": "What was the [time_filter_exact1] measured value of a {lab_name} lab test of patient {patient_id} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'lab_name': 'calcium, urine', 'patient_id': 10021487}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY labevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact1(labevents.charttime)'}, 'time_filter_global1': {'nlq': 'in 12/this year', 'sql': \"AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12'\", 'type': 'mix-month-this_year', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_global1_absolute(labevents.charttime)'}}}",
+    "proc_query": "SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Calcium, Urine' ) AND datetime(labevents.charttime,'start of year') = datetime('2116-12-31 00:00:00','start of year','-0 year') AND strftime('%m',labevents.charttime) = '12' ORDER BY labevents.charttime DESC LIMIT 1 )",
+    "main_table_name": "labevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "279a0ca8-c221-5085-8be4-9086c372f3ce"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I found one calcium, urine lab test result for patient 10021487 in December 2116.\n\nThe last (and only) value of calcium, urine in December 2116 was **15.2 mg/dL**, recorded on 2116-12-17 at 09:04:00.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "279a0ca8-c221-5085-8be4-9086c372f3ce"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?\n\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"laboratory\",..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I found one calcium, urine lab test result for patient 10021487 in December 2116.\n\nThe last (and only) value of calcium, urine in December 2116 was **15.2 mg/dL**, recorded on 2116-12-17 at 09:04:00."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 904,
+      "completion_tokens": 84,
+      "total_tokens": 988,
+      "cost": 0.003972
+    },
+    "error": null,
+    "question_with_context": "Question: What was the last value of a lab test of calcium, urine in 12/this year for patient 10021487?\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "df5a3dc1bac62f8679a50e44",
+    "question": "Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?",
+    "sql_query": "SELECT ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime DESC LIMIT 1 ) ) > ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime ASC LIMIT 1 ) )",
+    "true_answer": "[[0]]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "bc2a74ce-4069-5983-9423-1c175f7854d9",
+    "template": "Is the value of {lab_name} of patient {patient_id} [time_filter_exact2] measured [time_filter_global2] [comparison] than the [time_filter_exact1] value measured [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10023239, 'lab_name': '% hemoglobin a1c'}, 'op_placeholder': {'comparison': {'nlq': 'greater', 'sql': '>', 'type': 'greater', 'sql_pattern': '[comparison]'}}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY labevents.charttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact1(labevents.charttime)'}, 'time_filter_exact2': {'nlq': 'last', 'sql': 'ORDER BY labevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact2(labevents.charttime)'}, 'time_filter_global1': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}, 'time_filter_global2': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global2_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime DESC LIMIT 1 ) ) > ( SELECT labevents.valuenum FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) AND labevents.charttime = ( SELECT DISTINCT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10023239 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = '% Hemoglobin A1c' ) ORDER BY labevents.charttime ASC LIMIT 1 ) )",
+    "main_table_name": "labevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "466e9c38-b956-51bf-8bc8-f921358916b2"
+      ]
+    },
+    "agent_answer": "I cannot answer this question based on the provided data. The question asks to compare the % hemoglobin A1c value \"last measured on the first hospital visit\" with the value \"first measured on the first hospital visit,\" but I only have one % Hemoglobin A1c observation in the retrieved FHIR resources.\n\nThe single observation shows:\n- Value: 10.9%\n- Date: 2137-06-19T19:15:00-04:00\n\nTo answer this question, I would need multiple % hemoglobin A1c measurements from the patient's first hospital visit to compare the first and last values from that visit.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "466e9c38-b956-51bf-8bc8-f921358916b2"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?\n\nContext:\nPatient FHIR ID is bc2a74ce-4069-5983-9423-1c175f7854d9.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"labor..."
+      },
+      {
+        "role": "assistant",
+        "content": "I cannot answer this question based on the provided data. The question asks to compare the % hemoglobin A1c value \"last measured on the first hospital visit\" with the value \"first measured on the first hospital visit,\" but I only have one % Hemoglobin A1c observation in the retrieved FHIR resources.\n\nThe single observation shows:\n- Value: 10.9%\n- Date: 2137-06-19T19:15:00-04:00\n\nTo answer this question, I would need multiple % hemoglobin A1c measurements from the patient's first hospital visit to compare the first and last values from that visit."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1042,
+      "completion_tokens": 147,
+      "total_tokens": 1189,
+      "cost": 0.005331
+    },
+    "error": null,
+    "question_with_context": "Question: Was patient 10023239's % hemoglobin a1c last measured on the first hospital visit greater than the value first measured on the first hospital visit?\nContext:\nPatient FHIR ID is bc2a74ce-4069-5983-9423-1c175f7854d9.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "5c0ef35bdd581b7068ef254e",
+    "question": "What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?",
+    "sql_query": "SELECT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10006053 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Potassium, Whole Blood' ) AND strftime('%Y-%m',labevents.charttime) = '2111-11' ORDER BY labevents.valuenum ASC, labevents.charttime DESC LIMIT 1",
+    "true_answer": "[['2111-11-14 05:00:00']]",
+    "assumption": "Assume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "a7bbf9a2-f7fe-5815-a637-fa59bd70b374",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} had the [sort] value of {lab_name} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10006053, 'lab_name': 'potassium, whole blood'}, 'op_placeholder': {'sort': {'nlq': 'minimum', 'sql': 'ORDER BY labevents.valuenum ASC LIMIT 1', 'type': 'min', 'sql_pattern': 'sort(labevents.valuenum)'}}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY labevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact1(labevents.charttime)'}, 'time_filter_global1': {'nlq': 'in 11/2111', 'sql': \"AND strftime('%Y-%m',labevents.charttime) = '2111-11'\", 'type': 'abs-month-in', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_global1_absolute(labevents.charttime)'}}}",
+    "proc_query": "SELECT labevents.charttime FROM labevents WHERE labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10006053 ) AND labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'Potassium, Whole Blood' ) AND strftime('%Y-%m',labevents.charttime) = '2111-11' ORDER BY labevents.valuenum ASC, labevents.charttime DESC LIMIT 1",
+    "main_table_name": "labevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "fceb1b63-8f93-5593-8731-4c92cde00a88"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I can only find one potassium, whole blood observation for patient 10006053 in November 2111:\n\n- Date: 2111-11-14T05:00:00-05:00\n- Value: 5.7 mEq/L\n\nSince there is only one potassium, whole blood value recorded in November 2111, this would be both the first and last time the patient had any potassium value that month. However, I cannot determine if this 5.7 mEq/L value represents the \"minimum\" value without having other potassium measurements from November 2111 to compare against.\n\nThe question asks specifically for the \"minimum potassium, whole blood value\" but with only one data point available, I cannot definitively identify it as the minimum value for that time period.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "fceb1b63-8f93-5593-8731-4c92cde00a88"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?\n\nContext:\nPatient FHIR ID is a7bbf9a2-f7fe-5815-a637-fa59bd70b374.\nAssume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"laborator..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I can only find one potassium, whole blood observation for patient 10006053 in November 2111:\n\n- Date: 2111-11-14T05:00:00-05:00\n- Value: 5.7 mEq/L\n\nSince there is only one potassium, whole blood value recorded in November 2111, this would be both the first and last time the patient had any potassium value that month. However, I cannot determine if this 5.7 mEq/L value represents the \"minimum\" value without having other potassium measurements from November 2111 to compare against.\n\nThe question asks specifically for the \"minimum potassium, whole blood value\" but with only one data point available, I cannot definitively identify it as the minimum value for that time period."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 977,
+      "completion_tokens": 194,
+      "total_tokens": 1171,
+      "cost": 0.005841000000000001
+    },
+    "error": null,
+    "question_with_context": "Question: What was the last time in 11/2111 patient 10006053 had the minimum potassium, whole blood value?\nContext:\nPatient FHIR ID is a7bbf9a2-f7fe-5815-a637-fa59bd70b374.\nAssume the current time is 2111-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "valid",
+    "question_id": "b20d40188481222bfbb9b02f",
+    "question": "What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?",
+    "sql_query": "SELECT admissions.admittime FROM admissions WHERE admissions.subject_id = 10014078 AND admissions.admission_location = 'EMERGENCY ROOM' AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1",
+    "true_answer": "[['2166-08-21 23:09:00']]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "807d2a03-9c57-55e3-a443-09fc8f1de866",
+    "template": "When was the [time_filter_exact1] hospital admission time that patient {patient_id} was admitted via {admission_route}?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10014078, 'admission_route': 'emergency room'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'exact-first', 'col': ['admissions.admittime'], 'sql_pattern': 'time_filter_exact1(admissions.admittime)'}}}",
+    "proc_query": "SELECT admissions.admittime FROM admissions WHERE admissions.subject_id = 10014078 AND admissions.admission_location = 'EMERGENCY ROOM' AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "e2363523-1e90-571e-b18e-135098eb3be3"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I found one encounter for patient 807d2a03-9c57-55e3-a443-09fc8f1de866 that was admitted via emergency room.\n\nThe first (and only) time this patient was admitted to a hospital via emergency room was:\n\n**2166-08-21T23:09:00-04:00**\n\nThis encounter shows:\n- Admit source: \"EMERGENCY ROOM\"\n- Encounter class: \"emergency\" \n- The encounter period started on 2166-08-21T23:09:00-04:00 and ended on 2166-08-26T14:48:00-04:00",
+    "agent_fhir_resources": {
+      "Encounter": [
+        "e2363523-1e90-571e-b18e-135098eb3be3"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?\n\nContext:\nPatient FHIR ID is 807d2a03-9c57-55e3-a443-09fc8f1de866.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nEncounter (1 resource(s)):\n[\n  {\n    \"class\": {\n      \"code\": \"EMER\",\n      \"display\": \"emergency\",\n      \"system\": \"http://terminology.hl7.org/CodeSystem/v3-..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I found one encounter for patient 807d2a03-9c57-55e3-a443-09fc8f1de866 that was admitted via emergency room.\n\nThe first (and only) time this patient was admitted to a hospital via emergency room was:\n\n**2166-08-21T23:09:00-04:00**\n\nThis encounter shows:\n- Admit source: \"EMERGENCY ROOM\"\n- Encounter class: \"emergency\" \n- The encounter period started on 2166-08-21T23:09:00-04:00 and ended on 2166-08-26T14:48:00-04:00"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1297,
+      "completion_tokens": 163,
+      "total_tokens": 1460,
+      "cost": 0.006336
+    },
+    "error": null,
+    "question_with_context": "Question: What was the first time to be admitted into a hospital that patient 10014078 was admitted via emergency room?\nContext:\nPatient FHIR ID is 807d2a03-9c57-55e3-a443-09fc8f1de866.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "a0d612dc021f06119cd82641",
+    "question": "When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?",
+    "sql_query": "SELECT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure mean' AND d_items.linksto = 'chartevents' ) AND datetime(chartevents.charttime,'start of month') = datetime('2116-12-31 00:00:00','start of month','-0 month') AND strftime('%d',chartevents.charttime) = '12' ORDER BY chartevents.valuenum DESC, chartevents.charttime ASC LIMIT 1",
+    "true_answer": "[['2116-12-12 12:00:00']]",
+    "assumption": "Assume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure.",
+    "patient_fhir_id": "4365e125-c049-525a-9459-16d5e6947ad2",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} had the [sort] {vital_name} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10021487, 'vital_name': 'arterial blood pressure mean'}, 'op_placeholder': {'sort': {'nlq': 'maximum', 'sql': 'ORDER BY chartevents.valuenum DESC LIMIT 1', 'type': 'max', 'sql_pattern': 'sort(chartevents.valuenum)'}}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY chartevents.charttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['chartevents.charttime'], 'sql_pattern': 'time_filter_exact1(chartevents.charttime)'}, 'time_filter_global1': {'nlq': 'on this month/12', 'sql': \"AND datetime(chartevents.charttime,'start of month') = datetime('2116-12-31 00:00:00','start of month','-0 month') AND strftime('%d',chartevents.charttime) = '12'\", 'type': 'mix-day-this_month', 'col': ['chartevents.charttime'], 'sql_pattern': 'time_filter_global1_absolute(chartevents.charttime)'}}}",
+    "proc_query": "SELECT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10021487 ) ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure mean' AND d_items.linksto = 'chartevents' ) AND datetime(chartevents.charttime,'start of month') = datetime('2116-12-31 00:00:00','start of month','-0 month') AND strftime('%d',chartevents.charttime) = '12' ORDER BY chartevents.valuenum DESC, chartevents.charttime ASC LIMIT 1",
+    "main_table_name": "chartevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "36419b1d-3ec6-53ce-9b46-9e188eea7849"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I can only find one mean blood pressure observation for patient 10021487 in December 2116:\n\n**2116-12-12T12:00:00-05:00** with a mean blood pressure of 98 mmHg.\n\nSince there is only one mean blood pressure measurement available for this patient in December 2116, this would be both the first time and the maximum mean blood pressure recorded for that month. However, I cannot definitively determine if this is the \"maximum\" without having other measurements to compare against.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "36419b1d-3ec6-53ce-9b46-9e188eea7849"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?\n\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"Routine Vital Signs\",\n            \"system\": \"http:/..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I can only find one mean blood pressure observation for patient 10021487 in December 2116:\n\n**2116-12-12T12:00:00-05:00** with a mean blood pressure of 98 mmHg.\n\nSince there is only one mean blood pressure measurement available for this patient in December 2116, this would be both the first time and the maximum mean blood pressure recorded for that month. However, I cannot definitively determine if this is the \"maximum\" without having other measurements to compare against."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 709,
+      "completion_tokens": 127,
+      "total_tokens": 836,
+      "cost": 0.004032
+    },
+    "error": null,
+    "question_with_context": "Question: When was the first time patient 10021487, on this month/12, had the maximum mean blood pressure?\nContext:\nPatient FHIR ID is 4365e125-c049-525a-9459-16d5e6947ad2.\nAssume the current time is 2116-12-31 23:59:00. Search for 'Arterial Blood Pressure mean' to find mean blood pressure."
+  },
+  {
+    "split": "train",
+    "question_id": "dd2de211b42f9be113f51d60",
+    "question": "What is patient 10020944's sex?",
+    "sql_query": "SELECT patients.gender FROM patients WHERE patients.subject_id = 10020944",
+    "true_answer": "[['M']]",
+    "assumption": NaN,
+    "patient_fhir_id": "a87c1099-8c87-5548-8fc0-56972a82cebf",
+    "template": "What is the gender of patient {patient_id}?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10020944}, 'op_placeholder': {}, 'time_placeholder': {}}",
+    "proc_query": "SELECT patients.gender FROM patients WHERE patients.subject_id = 10020944",
+    "main_table_name": "patients",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Patient": [
+        "a87c1099-8c87-5548-8fc0-56972a82cebf"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resource, patient 10020944's sex is **male**.\n\nThis information is found in the `gender` field of the Patient resource, which shows \"male\". Additionally, the birth sex extension (`us-core-birthsex`) indicates \"M\" (male).",
+    "agent_fhir_resources": {
+      "Patient": [
+        "a87c1099-8c87-5548-8fc0-56972a82cebf"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What is patient 10020944's sex?\n\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf.\n\nRetrieved FHIR resources (ground truth):\nPatient (1 resource(s)):\n[\n  {\n    \"birthDate\": \"2059-02-27\",\n    \"communication\": [\n      {\n        \"language\": {\n          \"coding\": [\n            {\n              \"code\": \"en\",\n              \"system\": \"urn:ietf:bcp:47\"\n            }\n          ]\n        }\n      }\n    ],\n    \"deceasedDateTime\": \"2131-04-28\",\n    \"extension\": [\n      {\n        \"ext..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resource, patient 10020944's sex is **male**.\n\nThis information is found in the `gender` field of the Patient resource, which shows \"male\". Additionally, the birth sex extension (`us-core-birthsex`) indicates \"M\" (male)."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 794,
+      "completion_tokens": 67,
+      "total_tokens": 861,
+      "cost": 0.0033870000000000003
+    },
+    "error": null,
+    "question_with_context": "Question: What is patient 10020944's sex?\nContext:\nPatient FHIR ID is a87c1099-8c87-5548-8fc0-56972a82cebf."
+  },
+  {
+    "split": "train",
+    "question_id": "e1b0ecc193437991940016e6",
+    "question": "Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?",
+    "sql_query": "SELECT COUNT(*)>0 FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10029484 ) AND prescriptions.drug IN ( 'GlipiZIDE XL', '0.9% Sodium Chloride', 'Insulin Human Regular' )",
+    "true_answer": "[[1]]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "42f0ed8f-d744-5edb-a05d-8e011c1fbd64",
+    "template": "Has_verb patient {patient_id} been prescribed {drug_name1}, {drug_name2}, or {drug_name3} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'drug_name1': 'glipizide xl', 'drug_name2': '0.9% sodium chloride', 'drug_name3': 'insulin human regular', 'patient_id': 10029484}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT COUNT(*)>0 FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10029484 ) AND prescriptions.drug IN ( 'GlipiZIDE XL', '0.9% Sodium Chloride', 'Insulin Human Regular' )",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "2b2d3a39-ca72-5dfc-a66f-e13c931529c8",
+        "67c63bce-9c79-55f8-84d0-628ccae0b01a",
+        "adad6bd7-9840-54de-a5c1-d4471dcd0a87",
+        "ac3ebaa3-4368-536b-9d92-2d9962a65cb7",
+        "2a01db78-fedc-50e0-b545-d44fa4aa8c71"
+      ],
+      "MedicationRequest": [
+        "8fa8d3a6-f68e-5d82-9e2a-96b64a021601",
+        "b34e18be-eda9-541b-9ea4-ff28d4ffc36c",
+        "e4a7b511-8e35-5144-931f-b7efdfa8f514"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, yes, patient 42f0ed8f-d744-5edb-a05d-8e011c1fbd64 has been prescribed all three medications you asked about:\n\n1. **Glipizide XL**: Yes - There is a MedicationRequest (ID: e4a7b511-8e35-5144-931f-b7efdfa8f514) for GlipiZIDE XL 10mg CR Tab, with status \"completed\"\n\n2. **0.9% Sodium Chloride**: Yes - There is a MedicationRequest (ID: b34e18be-eda9-541b-9ea4-ff28d4ffc36c) for a medication mix that includes 0.9% Sodium Chloride as one of its ingredients, with status \"stopped\"\n\n3. **Insulin Human Regular**: Yes - The same MedicationRequest mentioned above also includes Insulin Human Regular as an ingredient in the medication mix, with status \"stopped\"\n\nAll three medications appear in the patient's medication records as prescribed medications, though with different statuses (one completed, two stopped).",
+    "agent_fhir_resources": {
+      "Medication": [
+        "adad6bd7-9840-54de-a5c1-d4471dcd0a87",
+        "2b2d3a39-ca72-5dfc-a66f-e13c931529c8",
+        "2a01db78-fedc-50e0-b545-d44fa4aa8c71",
+        "67c63bce-9c79-55f8-84d0-628ccae0b01a",
+        "ac3ebaa3-4368-536b-9d92-2d9962a65cb7"
+      ],
+      "MedicationRequest": [
+        "b34e18be-eda9-541b-9ea4-ff28d4ffc36c",
+        "8fa8d3a6-f68e-5d82-9e2a-96b64a021601",
+        "e4a7b511-8e35-5144-931f-b7efdfa8f514"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?\n\nContext:\nPatient FHIR ID is 42f0ed8f-d744-5edb-a05d-8e011c1fbd64.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (5 resource(s)):\n[\n  {\n    \"id\": \"adad6bd7-9840-54de-a5c1-d4471dcd0a87\",\n    \"identifier\": [\n      {\n        \"system\": \"http://mimic.mit.edu/fhir/mimic/..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, yes, patient 42f0ed8f-d744-5edb-a05d-8e011c1fbd64 has been prescribed all three medications you asked about:\n\n1. **Glipizide XL**: Yes - There is a MedicationRequest (ID: e4a7b511-8e35-5144-931f-b7efdfa8f514) for GlipiZIDE XL 10mg CR Tab, with status \"completed\"\n\n2. **0.9% Sodium Chloride**: Yes - There is a MedicationRequest (ID: b34e18be-eda9-541b-9ea4-ff28d4ffc36c) for a medication mix that includes 0.9% Sodium Chloride as one of its ingredients, with status \"stopped\"\n\n3. **Insulin Human Regular**: Yes - The same MedicationRequest mentioned above also includes Insulin Human Regular as an ingredient in the medication mix, with status \"stopped\"\n\nAll three medications appear in the patient's medication records as prescribed medications, though with different statuses (one completed, two stopped)."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3442,
+      "completion_tokens": 268,
+      "total_tokens": 3710,
+      "cost": 0.014346000000000001
+    },
+    "error": null,
+    "question_with_context": "Question: Has patient 10029484 been on glipizide xl, 0.9% sodium chloride, or insulin human regular as prescribed?\nContext:\nPatient FHIR ID is 42f0ed8f-d744-5edb-a05d-8e011c1fbd64.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "259109556cec2005a9ea3db8",
+    "question": "What specimen test was first given to patient 10038999?",
+    "sql_query": "SELECT DISTINCT microbiologyevents.spec_type_desc FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10038999 ) AND microbiologyevents.charttime = ( SELECT DISTINCT microbiologyevents.charttime FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10038999 ) ORDER BY microbiologyevents.charttime ASC LIMIT 1 )",
+    "true_answer": "[['FLUID,OTHER']\n ['FLUID RECEIVED IN BLOOD CULTURE BOTTLES']]",
+    "assumption": NaN,
+    "patient_fhir_id": "5f3dcdb5-bd27-58f5-b990-859b6bcc2d73",
+    "template": "What was the name of the specimen that patient {patient_id} was [time_filter_exact1] tested [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10038999}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY microbiologyevents.charttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['microbiologyevents.charttime'], 'sql_pattern': 'time_filter_exact1(microbiologyevents.charttime)'}, 'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT DISTINCT microbiologyevents.spec_type_desc FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10038999 ) AND microbiologyevents.charttime = ( SELECT DISTINCT microbiologyevents.charttime FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10038999 ) ORDER BY microbiologyevents.charttime ASC LIMIT 1 )",
+    "main_table_name": "microbiologyevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "4d0deae5-e52c-53ab-a5c6-4a683d4300ae",
+        "078b7c6a-d3fd-51ab-be5d-7bc81e30cfd5",
+        "ce059a22-8635-53d5-a280-18a0816a8691",
+        "38b1e2a6-b8b6-500b-bcd4-b888d4fa25d3",
+        "738c625b-6ee4-54b9-a1f8-3c5f759d9205",
+        "ccb4bb02-4f4d-544a-a1df-e631078a0f5a",
+        "b6a20dc8-2e5b-52be-a95b-317b7c8a2f07",
+        "fc28e009-4295-534c-8870-68fb0751d865",
+        "7d203b61-bb7e-5581-9f48-f02d173bbd7b",
+        "7ba50204-8020-5fb2-842a-7125ae6cbe7a"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, all the specimen tests for patient 10038999 (FHIR ID: 5f3dcdb5-bd27-58f5-b990-859b6bcc2d73) were performed on the same date and time: **2131-05-22T22:06:00-04:00**.\n\nSince all tests have the same effectiveDateTime, I cannot determine which specific test was performed \"first\" based on the provided data. However, the tests performed on that date include:\n\n1. ACID FAST CULTURE\n2. FUNGAL CULTURE\n3. Enterovirus Culture\n4. CYTOMEGALOVIRUS EARLY ANTIGEN TEST (SHELL VIAL METHOD)\n5. ANAEROBIC CULTURE\n6. VIRAL CULTURE: R/O CYTOMEGALOVIRUS\n7. FLUID CULTURE\n8. ACID FAST SMEAR\n9. GRAM STAIN\n10. Fluid Culture in Bottles\n\nAll tests were conducted simultaneously at 22:06 on May 22, 2131, so I cannot identify which one was chronologically first based on the available timestamp data.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "7d203b61-bb7e-5581-9f48-f02d173bbd7b",
+        "078b7c6a-d3fd-51ab-be5d-7bc81e30cfd5",
+        "fc28e009-4295-534c-8870-68fb0751d865",
+        "ce059a22-8635-53d5-a280-18a0816a8691",
+        "38b1e2a6-b8b6-500b-bcd4-b888d4fa25d3",
+        "7ba50204-8020-5fb2-842a-7125ae6cbe7a",
+        "4d0deae5-e52c-53ab-a5c6-4a683d4300ae",
+        "ccb4bb02-4f4d-544a-a1df-e631078a0f5a",
+        "738c625b-6ee4-54b9-a1f8-3c5f759d9205",
+        "b6a20dc8-2e5b-52be-a95b-317b7c8a2f07"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What specimen test was first given to patient 10038999?\n\nContext:\nPatient FHIR ID is 5f3dcdb5-bd27-58f5-b990-859b6bcc2d73.\n\nRetrieved FHIR resources (ground truth):\nObservation (10 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"laboratory\",\n            \"display\": \"Laboratory\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"\n          }\n        ]\n      }\n    ],\n    \"code\": {\n      \"coding\": [\n        ..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, all the specimen tests for patient 10038999 (FHIR ID: 5f3dcdb5-bd27-58f5-b990-859b6bcc2d73) were performed on the same date and time: **2131-05-22T22:06:00-04:00**.\n\nSince all tests have the same effectiveDateTime, I cannot determine which specific test was performed \"first\" based on the provided data. However, the tests performed on that date include:\n\n1. ACID FAST CULTURE\n2. FUNGAL CULTURE\n3. Enterovirus Culture\n4. CYTOMEGALOVIRUS EARLY ANTIGEN TEST (SHELL VIAL METHOD)\n5. ANAEROBIC CULTURE\n6. VIRAL CULTURE: R/O CYTOMEGALOVIRUS\n7. FLUID CULTURE\n8. ACID FAST SMEAR\n9. GRAM STAIN\n10. Fluid Culture in Bottles\n\nAll tests were conducted simultaneously at 22:06 on May 22, 2131, so I cannot identify which one was chronologically first based on the available timestamp data."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4113,
+      "completion_tokens": 269,
+      "total_tokens": 4382,
+      "cost": 0.016374
+    },
+    "error": null,
+    "question_with_context": "Question: What specimen test was first given to patient 10038999?\nContext:\nPatient FHIR ID is 5f3dcdb5-bd27-58f5-b990-859b6bcc2d73."
+  },
+  {
+    "split": "train",
+    "question_id": "06b1eef22357320dc0f8a64a",
+    "question": "For the first time, what was the medication that patient 10026255 was prescribed during the first hospital encounter via the ih route?",
+    "sql_query": "SELECT DISTINCT prescriptions.drug FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10026255 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND prescriptions.route = 'IH' AND prescriptions.starttime = ( SELECT DISTINCT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10026255 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND prescriptions.route = 'IH' ORDER BY prescriptions.starttime ASC LIMIT 1 )",
+    "true_answer": "[['Albuterol 0.083% Neb Soln']\n ['Albuterol Inhaler']]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "9111ccb1-fc93-5599-ab7d-35f1e61d4214",
+    "template": "What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'drug_route': 'ih', 'patient_id': 10026255}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY prescriptions.starttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_exact1(prescriptions.starttime)'}, 'time_filter_global1': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT DISTINCT prescriptions.drug FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10026255 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND prescriptions.route = 'IH' AND prescriptions.starttime = ( SELECT DISTINCT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10026255 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND prescriptions.route = 'IH' ORDER BY prescriptions.starttime ASC LIMIT 1 )",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "c19ab606-ff35-540d-a2a7-668a99fafbd7",
+        "c742cbd2-c7e6-5aa1-b5b0-bf4c9f7f942f"
+      ],
+      "MedicationRequest": [
+        "a3d669c6-5dc1-5c3f-90f8-85ac71d78b6a",
+        "fe1e8fd9-f368-5314-a50d-d97c4ddf583a"
+      ]
+    },
+    "agent_answer": "Looking at the retrieved FHIR resources, I can see two MedicationRequest resources for patient 9111ccb1-fc93-5599-ab7d-35f1e61d4214, both prescribed via the \"IH\" (inhalation) route during the same encounter (f137f9c5-42c9-57e8-9105-d2b1b288ade7).\n\nBoth medication requests have the same authoredOn timestamp of \"2200-09-18T01:23:42-04:00\", making it difficult to determine which was truly \"first\" based on the provided data.\n\nThe two medications prescribed via the IH route are:\n\n1. **Albuterol Inhaler** (referenced by MedicationRequest a3d669c6-5dc1-5c3f-90f8-85ac71d78b6a)\n2. **Albuterol 0.083% Neb Soln** (referenced by MedicationRequest fe1e8fd9-f368-5314-a50d-d97c4ddf583a)\n\nSince both requests have identical timestamps and I cannot determine from the provided data which was prescribed first, I cannot definitively identify which medication was prescribed \"for the first time\" during this encounter.",
+    "agent_fhir_resources": {
+      "Medication": [
+        "c742cbd2-c7e6-5aa1-b5b0-bf4c9f7f942f",
+        "c19ab606-ff35-540d-a2a7-668a99fafbd7"
+      ],
+      "MedicationRequest": [
+        "a3d669c6-5dc1-5c3f-90f8-85ac71d78b6a",
+        "fe1e8fd9-f368-5314-a50d-d97c4ddf583a"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: For the first time, what was the medication that patient 10026255 was prescribed during the first hospital encounter via the ih route?\n\nContext:\nPatient FHIR ID is 9111ccb1-fc93-5599-ab7d-35f1e61d4214.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (2 resource(s)):\n[\n  {\n    \"code\": {\n      \"coding\": [\n        {\n          \"code\": \"49502069724\",\n          \"system\": \"htt..."
+      },
+      {
+        "role": "assistant",
+        "content": "Looking at the retrieved FHIR resources, I can see two MedicationRequest resources for patient 9111ccb1-fc93-5599-ab7d-35f1e61d4214, both prescribed via the \"IH\" (inhalation) route during the same encounter (f137f9c5-42c9-57e8-9105-d2b1b288ade7).\n\nBoth medication requests have the same authoredOn timestamp of \"2200-09-18T01:23:42-04:00\", making it difficult to determine which was truly \"first\" based on the provided data.\n\nThe two medications prescribed via the IH route are:\n\n1. **Albuterol Inhaler** (referenced by MedicationRequest a3d669c6-5dc1-5c3f-90f8-85ac71d78b6a)\n2. **Albuterol 0.083% Neb Soln** (referenced by MedicationRequest fe1e8fd9-f368-5314-a50d-d97c4ddf583a)\n\nSince both requests have identical timestamps and I cannot determine from the provided data which was prescribed first, I cannot definitively identify which medication was prescribed \"for the first time\" during this encounter."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1882,
+      "completion_tokens": 298,
+      "total_tokens": 2180,
+      "cost": 0.010116
+    },
+    "error": null,
+    "question_with_context": "Question: For the first time, what was the medication that patient 10026255 was prescribed during the first hospital encounter via the ih route?\nContext:\nPatient FHIR ID is 9111ccb1-fc93-5599-ab7d-35f1e61d4214.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "test",
+    "question_id": "1dffdf5fe800e0b9a0dcf1b3",
+    "question": "Has patient 10005866 been in the hospital?",
+    "sql_query": "SELECT COUNT(*)>0 FROM admissions WHERE admissions.subject_id = 10005866",
+    "true_answer": "[[1]]",
+    "assumption": NaN,
+    "patient_fhir_id": "0c2243d2-987b-5cbd-8eb1-170a80647693",
+    "template": "Has_verb patient {patient_id} been admitted to the hospital [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10005866}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_absolute(admissions.admittime)'}}}",
+    "proc_query": "SELECT COUNT(*)>0 FROM admissions WHERE admissions.subject_id = 10005866",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "00b9b622-9138-5ebf-8cf9-087c37564702",
+        "ae04a78b-4073-5c58-8903-d90c803c0422",
+        "43ee2231-4dab-55e0-a3bb-467fae76686a",
+        "47f1f4fc-e2be-5e4d-922a-de9ba718e703",
+        "ba829745-66af-547d-9425-5d71fc2fc0ff",
+        "dd6b8e83-b6a4-5228-ac36-e291923008ea",
+        "4afcb117-13da-5991-af56-6aef21df58c9"
+      ]
+    },
+    "agent_answer": "Yes, patient 10005866 has been in the hospital multiple times. The FHIR data shows 7 hospital encounters:\n\n1. **March 10-21, 2148** - Emergency encounter lasting 11 days, discharged to skilled nursing facility\n2. **June 6-9, 2146** - Emergency encounter lasting 3 days, discharged home\n3. **February 11-14, 2149** - Observation encounter lasting 3 days, discharged home\n4. **June 20-25, 2149** - Observation encounter lasting 5 days, discharged home\n5. **September 13-19, 2149** - Emergency encounter lasting 6 days, discharged home\n6. **September 20-26, 2149** - Observation encounter lasting 6 days, discharged home\n7. **October 1-25, 2149** - Observation encounter lasting 24 days, discharged to skilled nursing facility\n\nAll encounters show hospitalization details including admit sources (primarily emergency room, one physician referral) and discharge dispositions, confirming these were inpatient hospital stays.",
+    "agent_fhir_resources": {
+      "Encounter": [
+        "00b9b622-9138-5ebf-8cf9-087c37564702",
+        "4afcb117-13da-5991-af56-6aef21df58c9",
+        "dd6b8e83-b6a4-5228-ac36-e291923008ea",
+        "ae04a78b-4073-5c58-8903-d90c803c0422",
+        "43ee2231-4dab-55e0-a3bb-467fae76686a",
+        "ba829745-66af-547d-9425-5d71fc2fc0ff",
+        "47f1f4fc-e2be-5e4d-922a-de9ba718e703"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Has patient 10005866 been in the hospital?\n\nContext:\nPatient FHIR ID is 0c2243d2-987b-5cbd-8eb1-170a80647693.\n\nRetrieved FHIR resources (ground truth):\nEncounter (7 resource(s)):\n[\n  {\n    \"class\": {\n      \"code\": \"EMER\",\n      \"display\": \"emergency\",\n      \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"\n    },\n    \"hospitalization\": {\n      \"admitSource\": {\n        \"coding\": [\n          {\n            \"code\": \"EMERGENCY ROOM\",\n            \"system\": \"http://mimic.mit.edu/fh..."
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, patient 10005866 has been in the hospital multiple times. The FHIR data shows 7 hospital encounters:\n\n1. **March 10-21, 2148** - Emergency encounter lasting 11 days, discharged to skilled nursing facility\n2. **June 6-9, 2146** - Emergency encounter lasting 3 days, discharged home\n3. **February 11-14, 2149** - Observation encounter lasting 3 days, discharged home\n4. **June 20-25, 2149** - Observation encounter lasting 5 days, discharged home\n5. **September 13-19, 2149** - Emergency encounter lasting 6 days, discharged home\n6. **September 20-26, 2149** - Observation encounter lasting 6 days, discharged home\n7. **October 1-25, 2149** - Observation encounter lasting 24 days, discharged to skilled nursing facility\n\nAll encounters show hospitalization details including admit sources (primarily emergency room, one physician referral) and discharge dispositions, confirming these were inpatient hospital stays."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7190,
+      "completion_tokens": 259,
+      "total_tokens": 7449,
+      "cost": 0.025455
+    },
+    "error": null,
+    "question_with_context": "Question: Has patient 10005866 been in the hospital?\nContext:\nPatient FHIR ID is 0c2243d2-987b-5cbd-8eb1-170a80647693."
+  },
+  {
+    "split": "train",
+    "question_id": "2e778bf667b5fbe90f44ef33",
+    "question": "Has patient 10040025 been prescribed with the medication clonidine patch 0.2 mg/24 hr, avapro, or spironolactone?",
+    "sql_query": "SELECT COUNT(*)>0 FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10040025 ) AND prescriptions.drug IN ( 'Clonidine Patch 0.2 mg/24 hr', 'Avapro', 'Spironolactone' )",
+    "true_answer": "[[1]]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "adde1635-3110-5e92-b9f0-7a6d845a1784",
+    "template": "Has_verb patient {patient_id} been prescribed {drug_name1}, {drug_name2}, or {drug_name3} [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'drug_name1': 'clonidine patch 0.2 mg/24 hr', 'drug_name2': 'avapro', 'drug_name3': 'spironolactone', 'patient_id': 10040025}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT COUNT(*)>0 FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10040025 ) AND prescriptions.drug IN ( 'Clonidine Patch 0.2 mg/24 hr', 'Avapro', 'Spironolactone' )",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "b3f9a012-7883-5cea-bdd1-4b8d85cfa1f9",
+        "15ed1213-674d-541f-aeee-5dcc3f896117",
+        "583dc765-34aa-547a-9a0b-862585e16d57",
+        "51cb049a-b85d-5c02-be55-df40954f253c"
+      ],
+      "MedicationRequest": [
+        "672dafc7-b5e8-5492-8a64-2f60049d6fcf",
+        "964494d8-d731-5a3c-8efa-ab5e4a9ef6da",
+        "f61c9ffe-3925-5230-8671-3f8f872a9286",
+        "9de1eb2a-4623-5172-8560-83d2c717053e",
+        "38acfa81-92e6-5bee-945a-b04d5455b0ed",
+        "e6b49edd-5662-5649-81cc-cd1d564a13cd"
+      ]
+    },
+    "agent_answer": "Yes, patient adde1635-3110-5e92-b9f0-7a6d845a1784 has been prescribed all three medications:\n\n1. **Clonidine patch 0.2 mg/24 hr** - Prescribed on 2143-03-18 (MedicationRequest f61c9ffe-3925-5230-8671-3f8f872a9286)\n\n2. **Avapro** - Prescribed on 2143-03-18 (MedicationRequest 672dafc7-b5e8-5492-8a64-2f60049d6fcf)\n\n3. **Spironolactone** - Prescribed multiple times:\n   - 2143-03-18 (MedicationRequest e6b49edd-5662-5649-81cc-cd1d564a13cd)\n   - 2145-07-04 (MedicationRequest 964494d8-d731-5a3c-8efa-ab5e4a9ef6da)\n   - 2145-07-24 (MedicationRequest 9de1eb2a-4623-5172-8560-83d2c717053e)\n   - 2147-12-05 (MedicationRequest 38acfa81-92e6-5bee-945a-b04d5455b0ed)",
+    "agent_fhir_resources": {
+      "Medication": [
+        "b3f9a012-7883-5cea-bdd1-4b8d85cfa1f9",
+        "583dc765-34aa-547a-9a0b-862585e16d57",
+        "51cb049a-b85d-5c02-be55-df40954f253c",
+        "15ed1213-674d-541f-aeee-5dcc3f896117"
+      ],
+      "MedicationRequest": [
+        "672dafc7-b5e8-5492-8a64-2f60049d6fcf",
+        "964494d8-d731-5a3c-8efa-ab5e4a9ef6da",
+        "f61c9ffe-3925-5230-8671-3f8f872a9286",
+        "38acfa81-92e6-5bee-945a-b04d5455b0ed",
+        "e6b49edd-5662-5649-81cc-cd1d564a13cd",
+        "9de1eb2a-4623-5172-8560-83d2c717053e"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Has patient 10040025 been prescribed with the medication clonidine patch 0.2 mg/24 hr, avapro, or spironolactone?\n\nContext:\nPatient FHIR ID is adde1635-3110-5e92-b9f0-7a6d845a1784.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (4 resource(s)):\n[\n  {\n    \"code\": {\n      \"coding\": [\n        {\n          \"code\": \"68084020601\",\n          \"system\": \"http://mimic.mit.edu/fhi..."
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, patient adde1635-3110-5e92-b9f0-7a6d845a1784 has been prescribed all three medications:\n\n1. **Clonidine patch 0.2 mg/24 hr** - Prescribed on 2143-03-18 (MedicationRequest f61c9ffe-3925-5230-8671-3f8f872a9286)\n\n2. **Avapro** - Prescribed on 2143-03-18 (MedicationRequest 672dafc7-b5e8-5492-8a64-2f60049d6fcf)\n\n3. **Spironolactone** - Prescribed multiple times:\n   - 2143-03-18 (MedicationRequest e6b49edd-5662-5649-81cc-cd1d564a13cd)\n   - 2145-07-04 (MedicationRequest 964494d8-d731-5a3c-8efa-ab5e4a9ef6da)\n   - 2145-07-24 (MedicationRequest 9de1eb2a-4623-5172-8560-83d2c717053e)\n   - 2147-12-05 (MedicationRequest 38acfa81-92e6-5bee-945a-b04d5455b0ed)"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4570,
+      "completion_tokens": 338,
+      "total_tokens": 4908,
+      "cost": 0.018779999999999998
+    },
+    "error": null,
+    "question_with_context": "Question: Has patient 10040025 been prescribed with the medication clonidine patch 0.2 mg/24 hr, avapro, or spironolactone?\nContext:\nPatient FHIR ID is adde1635-3110-5e92-b9f0-7a6d845a1784.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "test",
+    "question_id": "c2a42482b7f7bf97e37b7a73",
+    "question": "Has patient 10018328 visited the hospital for admission since 1 year ago?",
+    "sql_query": "SELECT COUNT(*)>0 FROM admissions WHERE admissions.subject_id = 10018328 AND datetime(admissions.admittime) >= datetime('2154-12-31 00:00:00','-1 year') AND strftime('%Y-%m-%d',admissions.admittime) <= '2154-12-31 23:59:00'",
+    "true_answer": "[[1]]",
+    "assumption": "Assume the current time is 2154-12-31 23:59:00.",
+    "patient_fhir_id": "71a27b6b-5e41-509f-83a8-8f47e8fb8d78",
+    "template": "Has_verb patient {patient_id} been admitted to the hospital [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10018328}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': 'since 1 year ago', 'sql': \"AND datetime(admissions.admittime) >= datetime('2154-12-31 00:00:00','-1 year') AND strftime('%Y-%m-%d',admissions.admittime) <= '2154-12-31 23:59:00'\", 'type': 'rel-year-since', 'col': ['admissions.admittime'], 'sql_pattern': 'time_filter_global1_absolute(admissions.admittime)'}}}",
+    "proc_query": "SELECT COUNT(*)>0 FROM admissions WHERE admissions.subject_id = 10018328 AND datetime(admissions.admittime) >= datetime('2154-12-31 00:00:00','-1 year') AND strftime('%Y-%m-%d',admissions.admittime) <= '2154-12-31 23:59:00'",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "13418f64-5c33-565c-9263-4e9584b4e052",
+        "894cc90b-329e-56ea-b26e-61ba1059ae96"
+      ]
+    },
+    "agent_answer": "Looking at the retrieved FHIR resources, I can see two hospital encounters for patient 71a27b6b-5e41-509f-83a8-8f47e8fb8d78:\n\n1. **Encounter 1**: Period from 2154-04-24T03:15:00-04:00 to 2154-05-03T14:00:00-04:00\n2. **Encounter 2**: Period from 2154-02-05T21:58:00-05:00 to 2154-02-09T15:15:00-05:00\n\nGiven that the current time is 2154-12-31 23:59:00, \"1 year ago\" would be 2153-12-31 23:59:00.\n\nBoth encounters occurred in 2154, which is within the past year from the current date:\n- The April-May 2154 encounter (short stay admission)\n- The February 2154 encounter (observation encounter)\n\nBoth encounters show hospitalization details including admit sources and discharge dispositions, indicating these were hospital admissions.\n\n**Answer: Yes, patient 10018328 has visited the hospital for admission since 1 year ago. There were 2 hospital admissions: one from February 5-9, 2154, and another from April 24 to May 3, 2154.**",
+    "agent_fhir_resources": {
+      "Encounter": [
+        "894cc90b-329e-56ea-b26e-61ba1059ae96",
+        "13418f64-5c33-565c-9263-4e9584b4e052"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: Has patient 10018328 visited the hospital for admission since 1 year ago?\n\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00.\n\nRetrieved FHIR resources (ground truth):\nEncounter (2 resource(s)):\n[\n  {\n    \"class\": {\n      \"code\": \"SS\",\n      \"display\": \"short stay\",\n      \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"\n    },\n    \"hospitalization\": {\n      \"admitSource\": {\n        \"coding\": [\n          {\n      ..."
+      },
+      {
+        "role": "assistant",
+        "content": "Looking at the retrieved FHIR resources, I can see two hospital encounters for patient 71a27b6b-5e41-509f-83a8-8f47e8fb8d78:\n\n1. **Encounter 1**: Period from 2154-04-24T03:15:00-04:00 to 2154-05-03T14:00:00-04:00\n2. **Encounter 2**: Period from 2154-02-05T21:58:00-05:00 to 2154-02-09T15:15:00-05:00\n\nGiven that the current time is 2154-12-31 23:59:00, \"1 year ago\" would be 2153-12-31 23:59:00.\n\nBoth encounters occurred in 2154, which is within the past year from the current date:\n- The April-May 2154 encounter (short stay admission)\n- The February 2154 encounter (observation encounter)\n\nBoth encounters show hospitalization details including admit sources and discharge dispositions, indicating these were hospital admissions.\n\n**Answer: Yes, patient 10018328 has visited the hospital for admission since 1 year ago. There were 2 hospital admissions: one from February 5-9, 2154, and another from April 24 to May 3, 2154.**"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2628,
+      "completion_tokens": 320,
+      "total_tokens": 2948,
+      "cost": 0.012684
+    },
+    "error": null,
+    "question_with_context": "Question: Has patient 10018328 visited the hospital for admission since 1 year ago?\nContext:\nPatient FHIR ID is 71a27b6b-5e41-509f-83a8-8f47e8fb8d78.\nAssume the current time is 2154-12-31 23:59:00."
+  },
+  {
+    "split": "train",
+    "question_id": "8a93df214af665f8defd91d1",
+    "question": "What was the change in systolic blood pressure in patient 10037975 second measured on the first icu visit compared to the first value measured on the first icu visit?",
+    "sql_query": "SELECT ( SELECT chartevents.valuenum FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) AND chartevents.charttime = ( SELECT DISTINCT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) ORDER BY chartevents.charttime ASC LIMIT 1 OFFSET 1 ) ) - ( SELECT chartevents.valuenum FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) AND chartevents.charttime = ( SELECT DISTINCT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) ORDER BY chartevents.charttime ASC LIMIT 1 ) )",
+    "true_answer": "[[-25.]]",
+    "assumption": "Search for 'Arterial Blood Pressure systolic' to find systolic blood pressure.",
+    "patient_fhir_id": "837b0984-f3bf-5076-baf5-b727decb4bea",
+    "template": "What is the change in the {vital_name} of patient {patient_id} from the [time_filter_exact2] value measured [time_filter_global2] compared to the [time_filter_exact1] value measured [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10037975, 'vital_name': 'arterial blood pressure systolic'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY chartevents.charttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['chartevents.charttime'], 'sql_pattern': 'time_filter_exact1(chartevents.charttime)'}, 'time_filter_exact2': {'nlq': 'second', 'sql': 'ORDER BY chartevents.charttime ASC LIMIT 1 OFFSET 1', 'type': 'exact-second', 'col': ['chartevents.charttime'], 'sql_pattern': 'time_filter_exact2(chartevents.charttime)'}, 'time_filter_global1': {'nlq': 'on the first ICU visit', 'sql': 'AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1', 'type': 'rel-icu-first', 'col': ['icustays.intime', 'icustays.outtime'], 'sql_pattern': 'time_filter_global1_event(icustays.intime, icustays.outtime)'}, 'time_filter_global2': {'nlq': 'on the first ICU visit', 'sql': 'AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1', 'type': 'rel-icu-first', 'col': ['icustays.intime', 'icustays.outtime'], 'sql_pattern': 'time_filter_global2_event(icustays.intime, icustays.outtime)'}}}",
+    "proc_query": "SELECT ( SELECT chartevents.valuenum FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) AND chartevents.charttime = ( SELECT DISTINCT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) ORDER BY chartevents.charttime ASC LIMIT 1 OFFSET 1 ) ) - ( SELECT chartevents.valuenum FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) AND chartevents.charttime = ( SELECT DISTINCT chartevents.charttime FROM chartevents WHERE chartevents.stay_id IN ( SELECT icustays.stay_id FROM icustays WHERE icustays.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10037975 ) AND icustays.outtime IS NOT NULL ORDER BY icustays.intime ASC LIMIT 1 ) AND chartevents.itemid IN ( SELECT d_items.itemid FROM d_items WHERE d_items.label = 'Arterial Blood Pressure systolic' AND d_items.linksto = 'chartevents' ) ORDER BY chartevents.charttime ASC LIMIT 1 ) )",
+    "main_table_name": "chartevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "a87a072e-fa59-54fb-aab1-51318996a84e",
+        "88481f87-c1cc-55e2-95f9-1947c0b427b0"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I can see two systolic blood pressure measurements for patient 837b0984-f3bf-5076-baf5-b727decb4bea during the same ICU encounter:\n\n1. First measurement: 130 mmHg at 2185-01-17T21:09:00-05:00\n2. Second measurement: 105 mmHg at 2185-01-17T22:00:00-05:00\n\nThe change in systolic blood pressure from the first to the second measurement is:\n105 - 130 = -25 mmHg\n\nThe systolic blood pressure decreased by 25 mmHg between the first and second measurements on the first ICU visit.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "a87a072e-fa59-54fb-aab1-51318996a84e",
+        "88481f87-c1cc-55e2-95f9-1947c0b427b0"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the change in systolic blood pressure in patient 10037975 second measured on the first icu visit compared to the first value measured on the first icu visit?\n\nContext:\nPatient FHIR ID is 837b0984-f3bf-5076-baf5-b727decb4bea.\nSearch for 'Arterial Blood Pressure systolic' to find systolic blood pressure.\n\nRetrieved FHIR resources (ground truth):\nObservation (2 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"Routine Vital Signs\",..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I can see two systolic blood pressure measurements for patient 837b0984-f3bf-5076-baf5-b727decb4bea during the same ICU encounter:\n\n1. First measurement: 130 mmHg at 2185-01-17T21:09:00-05:00\n2. Second measurement: 105 mmHg at 2185-01-17T22:00:00-05:00\n\nThe change in systolic blood pressure from the first to the second measurement is:\n105 - 130 = -25 mmHg\n\nThe systolic blood pressure decreased by 25 mmHg between the first and second measurements on the first ICU visit."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1417,
+      "completion_tokens": 173,
+      "total_tokens": 1590,
+      "cost": 0.0068460000000000005
+    },
+    "error": null,
+    "question_with_context": "Question: What was the change in systolic blood pressure in patient 10037975 second measured on the first icu visit compared to the first value measured on the first icu visit?\nContext:\nPatient FHIR ID is 837b0984-f3bf-5076-baf5-b727decb4bea.\nSearch for 'Arterial Blood Pressure systolic' to find systolic blood pressure."
+  },
+  {
+    "split": "train",
+    "question_id": "83ee51e6e7fdc992ab579780",
+    "question": "What was the drug prescribed to patient 10027602 for the last time via the pr route?",
+    "sql_query": "SELECT DISTINCT prescriptions.drug FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10027602 ) AND prescriptions.route = 'PR' AND prescriptions.starttime = ( SELECT DISTINCT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10027602 ) AND prescriptions.route = 'PR' ORDER BY prescriptions.starttime DESC LIMIT 1 )",
+    "true_answer": "[['Bisacodyl']]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "e2beb281-c44f-579b-8211-a3749c549e92",
+    "template": "What was the name of the drug that patient {patient_id} was [time_filter_exact1] prescribed via {drug_route} route [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10027602, 'drug_route': 'pr'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY prescriptions.starttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_exact1(prescriptions.starttime)'}, 'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT DISTINCT prescriptions.drug FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10027602 ) AND prescriptions.route = 'PR' AND prescriptions.starttime = ( SELECT DISTINCT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10027602 ) AND prescriptions.route = 'PR' ORDER BY prescriptions.starttime DESC LIMIT 1 )",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "6715bfc1-637f-5966-a98c-fe145a4531c4"
+      ],
+      "MedicationRequest": [
+        "0875f3c0-796e-56f4-9d7c-62de8dbbef51"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, the drug prescribed to patient 10027602 for the last time via the PR (rectal) route was **Bisacodyl**.\n\nThis medication was prescribed on 2201-12-11T20:15:47-05:00 as a 10mg suppository to be administered rectally (PR route).",
+    "agent_fhir_resources": {
+      "Medication": [
+        "6715bfc1-637f-5966-a98c-fe145a4531c4"
+      ],
+      "MedicationRequest": [
+        "0875f3c0-796e-56f4-9d7c-62de8dbbef51"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the drug prescribed to patient 10027602 for the last time via the pr route?\n\nContext:\nPatient FHIR ID is e2beb281-c44f-579b-8211-a3749c549e92.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (1 resource(s)):\n[\n  {\n    \"code\": {\n      \"coding\": [\n        {\n          \"code\": \"00574705050\",\n          \"system\": \"http://mimic.mit.edu/fhir/mimic/CodeSystem/mimic-medi..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, the drug prescribed to patient 10027602 for the last time via the PR (rectal) route was **Bisacodyl**.\n\nThis medication was prescribed on 2201-12-11T20:15:47-05:00 as a 10mg suppository to be administered rectally (PR route)."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1106,
+      "completion_tokens": 83,
+      "total_tokens": 1189,
+      "cost": 0.004563
+    },
+    "error": null,
+    "question_with_context": "Question: What was the drug prescribed to patient 10027602 for the last time via the pr route?\nContext:\nPatient FHIR ID is e2beb281-c44f-579b-8211-a3749c549e92.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "098b1301820b7d581a339d0f",
+    "question": "What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?",
+    "sql_query": "SELECT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018081 ) AND prescriptions.route = 'IV DRIP' AND datetime(prescriptions.starttime,'start of year') = datetime('2133-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '12' ORDER BY prescriptions.starttime ASC LIMIT 1",
+    "true_answer": "[['2133-12-18 18:00:00']]",
+    "assumption": "Assume the current time is 2133-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "dd2bf984-33c3-5874-8f68-84113327877e",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} was prescribed a medication via {drug_route} route [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10018081, 'drug_route': 'iv drip'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'first', 'sql': 'ORDER BY prescriptions.starttime ASC LIMIT 1', 'type': 'exact-first', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_exact1(prescriptions.starttime)'}, 'time_filter_global1': {'nlq': 'in 12/this year', 'sql': \"AND datetime(prescriptions.starttime,'start of year') = datetime('2133-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '12'\", 'type': 'mix-month-this_year', 'col': ['prescriptions.starttime'], 'sql_pattern': 'time_filter_global1_absolute(prescriptions.starttime)'}}}",
+    "proc_query": "SELECT prescriptions.starttime FROM prescriptions WHERE prescriptions.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10018081 ) AND prescriptions.route = 'IV DRIP' AND datetime(prescriptions.starttime,'start of year') = datetime('2133-12-31 00:00:00','start of year','-0 year') AND strftime('%m',prescriptions.starttime) = '12' ORDER BY prescriptions.starttime ASC LIMIT 1",
+    "main_table_name": "prescriptions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Medication": [
+        "bcca78dd-6b19-5aac-950b-730bbb4a70b8"
+      ],
+      "MedicationRequest": [
+        "900fdef4-a950-5642-b2f6-13faa73cb60b"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I found one MedicationRequest for patient dd2bf984-33c3-5874-8f68-84113327877e that was prescribed using the \"IV DRIP\" route in December 2133.\n\nThe first (and only) time this patient was prescribed a medication using the IV drip route in December 2133 was:\n\n**2133-12-18T17:26:40-05:00**\n\nThis was for Fentanyl Citrate, 50 mg, prescribed on December 18, 2133 at 5:26:40 PM (EST).",
+    "agent_fhir_resources": {
+      "Medication": [
+        "bcca78dd-6b19-5aac-950b-730bbb4a70b8"
+      ],
+      "MedicationRequest": [
+        "900fdef4-a950-5642-b2f6-13faa73cb60b"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?\n\nContext:\nPatient FHIR ID is dd2bf984-33c3-5874-8f68-84113327877e.\nAssume the current time is 2133-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nMedication (1 resource(s)):\n[\n  {\n    \"code\": {\n      \"coding\": [\n        {\n          \"code\": \"61553011841\",\n ..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I found one MedicationRequest for patient dd2bf984-33c3-5874-8f68-84113327877e that was prescribed using the \"IV DRIP\" route in December 2133.\n\nThe first (and only) time this patient was prescribed a medication using the IV drip route in December 2133 was:\n\n**2133-12-18T17:26:40-05:00**\n\nThis was for Fentanyl Citrate, 50 mg, prescribed on December 18, 2133 at 5:26:40 PM (EST)."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1140,
+      "completion_tokens": 148,
+      "total_tokens": 1288,
+      "cost": 0.005640000000000001
+    },
+    "error": null,
+    "question_with_context": "Question: What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?\nContext:\nPatient FHIR ID is dd2bf984-33c3-5874-8f68-84113327877e.\nAssume the current time is 2133-12-31 23:59:00. When searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "valid",
+    "question_id": "576e916cf4beca47606878ba",
+    "question": "When did patient 10016742 during the last hospital visit receive the pt test for the last time?",
+    "sql_query": "SELECT labevents.charttime FROM labevents WHERE labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'PT' ) AND labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10016742 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime DESC LIMIT 1 ) ORDER BY labevents.charttime DESC LIMIT 1",
+    "true_answer": "[['2178-07-25 03:04:00']]",
+    "assumption": "When searching for values in the database, account for all variations in letter case and surrounding whitespace.",
+    "patient_fhir_id": "2955c958-192a-50eb-b59d-23a29d7d374e",
+    "template": "When was the [time_filter_exact1] time that patient {patient_id} received a {lab_name} lab test [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10016742, 'lab_name': 'pt'}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY labevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['labevents.charttime'], 'sql_pattern': 'time_filter_exact1(labevents.charttime)'}, 'time_filter_global1': {'nlq': 'on the last hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime DESC LIMIT 1', 'type': 'rel-hosp-last', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT labevents.charttime FROM labevents WHERE labevents.itemid IN ( SELECT d_labitems.itemid FROM d_labitems WHERE d_labitems.label = 'PT' ) AND labevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10016742 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime DESC LIMIT 1 ) ORDER BY labevents.charttime DESC LIMIT 1",
+    "main_table_name": "labevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "a5ebb0a0-92b2-535e-a912-f38a4a0be4e4"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I can see one PT (Prothrombin Time) test result for patient 2955c958-192a-50eb-b59d-23a29d7d374e.\n\nThe PT test was performed on **2178-07-25T03:04:00-04:00** (July 25, 2178 at 3:04 AM).\n\nHowever, I cannot determine from the provided data whether this represents the \"last hospital visit\" or if this is the \"last time\" the PT test was received during that visit, as only one PT test result and one encounter reference are provided in the retrieved resources.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "a5ebb0a0-92b2-535e-a912-f38a4a0be4e4"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: When did patient 10016742 during the last hospital visit receive the pt test for the last time?\n\nContext:\nPatient FHIR ID is 2955c958-192a-50eb-b59d-23a29d7d374e.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"laboratory\",\n            \"display\": \"Laboratory\",\n        ..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I can see one PT (Prothrombin Time) test result for patient 2955c958-192a-50eb-b59d-23a29d7d374e.\n\nThe PT test was performed on **2178-07-25T03:04:00-04:00** (July 25, 2178 at 3:04 AM).\n\nHowever, I cannot determine from the provided data whether this represents the \"last hospital visit\" or if this is the \"last time\" the PT test was received during that visit, as only one PT test result and one encounter reference are provided in the retrieved resources."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 979,
+      "completion_tokens": 151,
+      "total_tokens": 1130,
+      "cost": 0.005202
+    },
+    "error": null,
+    "question_with_context": "Question: When did patient 10016742 during the last hospital visit receive the pt test for the last time?\nContext:\nPatient FHIR ID is 2955c958-192a-50eb-b59d-23a29d7d374e.\nWhen searching for values in the database, account for all variations in letter case and surrounding whitespace."
+  },
+  {
+    "split": "train",
+    "question_id": "1f40a273d375689f569acb2e",
+    "question": "What culture was patient 10016742 last tested during their first hospital visit?",
+    "sql_query": "SELECT DISTINCT microbiologyevents.spec_type_desc FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10016742 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND microbiologyevents.charttime = ( SELECT DISTINCT microbiologyevents.charttime FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10016742 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) ORDER BY microbiologyevents.charttime DESC LIMIT 1 )",
+    "true_answer": "[['STOOL']]",
+    "assumption": NaN,
+    "patient_fhir_id": "2955c958-192a-50eb-b59d-23a29d7d374e",
+    "template": "What was the name of the specimen that patient {patient_id} was [time_filter_exact1] tested [time_filter_global1]?",
+    "val_dict": "{'val_placeholder': {'patient_id': 10016742}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_exact1': {'nlq': 'last', 'sql': 'ORDER BY microbiologyevents.charttime DESC LIMIT 1', 'type': 'exact-last', 'col': ['microbiologyevents.charttime'], 'sql_pattern': 'time_filter_exact1(microbiologyevents.charttime)'}, 'time_filter_global1': {'nlq': 'on the first hospital visit', 'sql': 'AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1', 'type': 'rel-hosp-first', 'col': ['admissions.admittime', 'admissions.dischtime'], 'sql_pattern': 'time_filter_global1_event(admissions.admittime, admissions.dischtime)'}}}",
+    "proc_query": "SELECT DISTINCT microbiologyevents.spec_type_desc FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10016742 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) AND microbiologyevents.charttime = ( SELECT DISTINCT microbiologyevents.charttime FROM microbiologyevents WHERE microbiologyevents.hadm_id IN ( SELECT admissions.hadm_id FROM admissions WHERE admissions.subject_id = 10016742 AND admissions.dischtime IS NOT NULL ORDER BY admissions.admittime ASC LIMIT 1 ) ORDER BY microbiologyevents.charttime DESC LIMIT 1 )",
+    "main_table_name": "microbiologyevents",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Observation": [
+        "b6849f65-3642-5eb8-add6-42eca39fc765"
+      ]
+    },
+    "agent_answer": "Based on the retrieved FHIR resources, I can see that patient 10016742 was tested for **C. difficile** during their hospital visit. The test was a C. difficile PCR (code 90221) performed on July 8, 2178 at 14:40.\n\nHowever, I cannot determine from the provided data whether this was specifically during their \"first\" hospital visit, as the retrieved resources only contain one observation and don't include information about multiple hospital visits or their chronological order.",
+    "agent_fhir_resources": {
+      "Observation": [
+        "b6849f65-3642-5eb8-add6-42eca39fc765"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: What culture was patient 10016742 last tested during their first hospital visit?\n\nContext:\nPatient FHIR ID is 2955c958-192a-50eb-b59d-23a29d7d374e.\n\nRetrieved FHIR resources (ground truth):\nObservation (1 resource(s)):\n[\n  {\n    \"category\": [\n      {\n        \"coding\": [\n          {\n            \"code\": \"laboratory\",\n            \"display\": \"Laboratory\",\n            \"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"\n          }\n        ]\n      }\n    ],\n    \"code\": {\n  ..."
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the retrieved FHIR resources, I can see that patient 10016742 was tested for **C. difficile** during their hospital visit. The test was a C. difficile PCR (code 90221) performed on July 8, 2178 at 14:40.\n\nHowever, I cannot determine from the provided data whether this was specifically during their \"first\" hospital visit, as the retrieved resources only contain one observation and don't include information about multiple hospital visits or their chronological order."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 656,
+      "completion_tokens": 114,
+      "total_tokens": 770,
+      "cost": 0.0036780000000000003
+    },
+    "error": null,
+    "question_with_context": "Question: What culture was patient 10016742 last tested during their first hospital visit?\nContext:\nPatient FHIR ID is 2955c958-192a-50eb-b59d-23a29d7d374e."
+  }
+]

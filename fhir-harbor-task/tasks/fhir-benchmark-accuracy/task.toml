@@ -1,0 +1,46 @@
+version = "1.0"
+
+[metadata]
+author_name = "FHIR-AgentBench Harbor"
+author_email = "n/a"
+difficulty = "hard"
+category = "healthcare"
+tags = ["fhir", "clinical-qa", "benchmark", "accuracy"]
+benchmark = "fhir-agentbench"
+task_id = "fhir-benchmark-accuracy"
+
+[verifier]
+timeout_sec = 7200.0
+
+[verifier.env]
+EVAL_MODE = "llm"
+ANSWER_MODEL = "anthropic/claude-sonnet-4-20250514"
+JUDGE_MODEL = "anthropic/claude-sonnet-4-20250514"
+QUESTION_LIMIT = "50"
+RANDOM_SAMPLE = "true"
+ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY}"
+FHIR_PROJECT_ID = "${FHIR_PROJECT_ID}"
+FHIR_LOCATION = "${FHIR_LOCATION}"
+FHIR_DATASET_ID = "${FHIR_DATASET_ID}"
+FHIR_STORE_ID = "${FHIR_STORE_ID}"
+
+[agent]
+timeout_sec = 7200.0
+
+[solution.env]
+ANSWER_MODEL = "anthropic/claude-sonnet-4-20250514"
+QUESTION_LIMIT = "50"
+RANDOM_SAMPLE = "true"
+ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY}"
+FHIR_PROJECT_ID = "${FHIR_PROJECT_ID}"
+FHIR_LOCATION = "${FHIR_LOCATION}"
+FHIR_DATASET_ID = "${FHIR_DATASET_ID}"
+FHIR_STORE_ID = "${FHIR_STORE_ID}"
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+allow_internet = true

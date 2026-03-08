@@ -1,0 +1,47 @@
+[
+  {
+    "split": "train",
+    "question_id": "0565efc9f6e08966694b0d93",
+    "question": "How many times did patient 10001217 go to the hospital?",
+    "sql_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "true_answer": "[[2]]",
+    "assumption": NaN,
+    "patient_fhir_id": "a6e7e991-6801-5425-b435-4ca6b7decfcc",
+    "template": "Count the number of hospital visits of patient {patient_id} [time_filter_global1].",
+    "val_dict": "{'val_placeholder': {'patient_id': 10001217}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_absolute(admissions.admittime)'}}}",
+    "proc_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "d4e47f32-a2bd-5a1b-bebc-f456e25b6b42",
+        "e308bb28-5a85-551e-8ece-4d2410d3e08a"
+      ]
+    },
+    "agent_answer": "Patient 10001217 went to the hospital 2 times.",
+    "agent_fhir_resources": {
+      "Encounter": [
+        "d4e47f32-a2bd-5a1b-bebc-f456e25b6b42",
+        "e308bb28-5a85-551e-8ece-4d2410d3e08a"
+      ]
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Question: How many times did patient 10001217 go to the hospital?\n\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc.\n\nRetrieved FHIR resources (ground truth):\nEncounter (2 resource(s)):\n[\n  {\n    \"class\": {\n      \"code\": \"EMER\",\n      \"display\": \"emergency\",\n      \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"\n    },\n    \"hospitalization\": {\n      \"admitSource\": {\n        \"coding\": [\n          {\n            \"code\": \"EMERGENCY ROOM\",\n            \"system\": \"http://mim..."
+      },
+      {
+        "role": "assistant",
+        "content": "Patient 10001217 went to the hospital 2 times."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2934,
+      "completion_tokens": 18,
+      "total_tokens": 2952,
+      "cost": 0.0003006
+    },
+    "error": null,
+    "question_with_context": "Question: How many times did patient 10001217 go to the hospital?\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc."
+  }
+]

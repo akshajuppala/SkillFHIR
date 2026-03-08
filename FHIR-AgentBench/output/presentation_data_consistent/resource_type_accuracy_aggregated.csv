@@ -1,0 +1,37 @@
+provider,condition,true_fhir_resource_types,answer_correctness
+anthropic,with_skills,{Condition},1.0
+anthropic,with_skills,{Encounter},0.9565217391304348
+anthropic,with_skills,"{Medication, MedicationRequest}",0.5806451612903226
+anthropic,with_skills,{Observation},0.825
+anthropic,with_skills,{Patient},1.0
+anthropic,with_skills,{Procedure},1.0
+anthropic,without_skills,{Condition},1.0
+anthropic,without_skills,{Encounter},0.9565217391304348
+anthropic,without_skills,"{Medication, MedicationRequest}",0.5
+anthropic,without_skills,{Observation},0.8125
+anthropic,without_skills,{Patient},1.0
+anthropic,without_skills,{Procedure},1.0
+gemini,with_skills,{Condition},1.0
+gemini,with_skills,{Encounter},1.0
+gemini,with_skills,"{Medication, MedicationRequest}",0.9
+gemini,with_skills,{Observation},0.9166666666666666
+gemini,with_skills,{Patient},1.0
+gemini,with_skills,{Procedure},1.0
+gemini,without_skills,{Condition},1.0
+gemini,without_skills,{Encounter},1.0
+gemini,without_skills,"{Medication, MedicationRequest}",0.9
+gemini,without_skills,{Observation},0.8333333333333334
+gemini,without_skills,{Patient},1.0
+gemini,without_skills,{Procedure},1.0
+openai,with_skills,{Condition},0.0
+openai,with_skills,{Encounter},0.0
+openai,with_skills,"{Medication, MedicationRequest}",0.0
+openai,with_skills,{Observation},0.0
+openai,with_skills,{Patient},0.0
+openai,with_skills,{Procedure},0.0
+openai,without_skills,{Condition},0.0
+openai,without_skills,{Encounter},0.0
+openai,without_skills,"{Medication, MedicationRequest}",0.0
+openai,without_skills,{Observation},0.0
+openai,without_skills,{Patient},0.0
+openai,without_skills,{Procedure},0.0

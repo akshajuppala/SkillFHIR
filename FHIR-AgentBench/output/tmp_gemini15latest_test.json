@@ -1,0 +1,33 @@
+[
+  {
+    "split": "train",
+    "question_id": "0565efc9f6e08966694b0d93",
+    "question": "How many times did patient 10001217 go to the hospital?",
+    "sql_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "true_answer": "[[2]]",
+    "assumption": NaN,
+    "patient_fhir_id": "a6e7e991-6801-5425-b435-4ca6b7decfcc",
+    "template": "Count the number of hospital visits of patient {patient_id} [time_filter_global1].",
+    "val_dict": "{'val_placeholder': {'patient_id': 10001217}, 'op_placeholder': {}, 'time_placeholder': {'time_filter_global1': {'nlq': '', 'sql': '', 'type': 'null', 'col': None, 'sql_pattern': 'time_filter_global1_absolute(admissions.admittime)'}}}",
+    "proc_query": "SELECT COUNT( DISTINCT admissions.hadm_id ) FROM admissions WHERE admissions.subject_id = 10001217",
+    "main_table_name": "admissions",
+    "mappable_to_fhir": true,
+    "true_fhir_ids": {
+      "Encounter": [
+        "d4e47f32-a2bd-5a1b-bebc-f456e25b6b42",
+        "e308bb28-5a85-551e-8ece-4d2410d3e08a"
+      ]
+    },
+    "agent_answer": null,
+    "agent_fhir_resources": {
+      "Encounter": [
+        "d4e47f32-a2bd-5a1b-bebc-f456e25b6b42",
+        "e308bb28-5a85-551e-8ece-4d2410d3e08a"
+      ]
+    },
+    "trace": [],
+    "usage": null,
+    "error": "Max retries exceeded: litellm.NotFoundError: VertexAIException - {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.\",\n    \"status\": \"NOT_FOUND\"\n  }\n}\n",
+    "question_with_context": "Question: How many times did patient 10001217 go to the hospital?\nContext:\nPatient FHIR ID is a6e7e991-6801-5425-b435-4ca6b7decfcc."
+  }
+]

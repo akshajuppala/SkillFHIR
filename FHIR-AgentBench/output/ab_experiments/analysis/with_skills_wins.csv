@@ -1,0 +1,189 @@
+run_id,question_id,question,with_correct,without_correct,with_answer,without_answer,true_answer
+2026-03-07_17-02-48_run01,098b1301820b7d581a339d0f,What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?,1,0,2133-12-18T17:26:40-05:00,"Based on the retrieved FHIR resources, I found one MedicationRequest for patient dd2bf984-33c3-5874-8f68-84113327877e that was prescribed using the ""IV DRIP"" route in December 2133.
+
+The first (and only) time this patient was prescribed a medication using the IV drip route in December 2133 was:
+
+**2133-12-18T17:26:40-05:00**
+
+This was for Fentanyl Citrate, 50 mg, prescribed on December 18, 2133 at 5:26:40 PM (EST).",[['2133-12-18 18:00:00']]
+2026-03-07_17-02-48_run01,4b57287bb27a24b3ea3db358,Is it patient 10008454's systolic blood pressure last measured on the first icu visit less than second to last measured on the first icu visit?,1,0,"Looking at the systolic blood pressure measurements for patient 10008454:
+
+1. First measurement: 126 mmHg at 2110-12-04T11:00:00
+2. Second measurement: 114 mmHg at 2110-12-04T12:04:00
+
+The question asks if the last measured value (114 mmHg) is less than the second to last measured value (126 mmHg).
+
+114 < 126
+
+Yes","Looking at the retrieved FHIR resources, I can see two systolic blood pressure measurements for patient dd773280-4157-5168-9481-3d29a5ff82d8:
+
+1. **First measurement (chronologically)**: 126 mmHg at 2110-12-04T11:00:00-05:00
+2. **Last measurement (chronologically)**: 114 mmHg at 2110-12-04T12:04:00-05:00
+
+Both measurements are from the same encounter (e477ab5f-fa8a-599c-a242-9b9a3edc470a).
+
+However, I cannot definitively answer the question as asked because:
+- I only have 2 systolic blood pressure measurements total, so there is no ""second to last"" measurement when considering just these two values
+- I cannot confirm these are specifically from the ""first ICU visit"" without additional encounter or admission data to verify the ICU context and visit sequence
+
+Based solely on the available data, the last measured systolic BP (114 mmHg) is less than the first measured systolic BP (126 mmHg), but I cannot verify the ICU visit context or identify a ""second to last"" measurement from the provided resources.",[[1]]
+2026-03-07_17-02-48_run01,546a49550415320fbb9316ad,What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?,1,0,2154-05-02T16:09:21-04:00,"Based on the retrieved FHIR resources, the last time in May 2154 that patient 10018328 was prescribed a medication via the IV route was:
+
+**2154-05-02T16:09:21-04:00**
+
+This was for Sodium Chloride 0.9% Flush (NACLFLUSH), prescribed with a 3 mL dose via IV route. This is the only IV medication prescription found in the data for May 2154.",[['2154-05-02 17:00:00']]
+2026-03-07_17-02-48_run01,6b48b47dea05709d8dddd909,Was the calculated total co2 level of patient 10038933 last measured on the first hospital visit less than the second to last measurement on the first hospital visit?,1,0,"Looking at the retrieved FHIR resources, I can see two Calculated Total CO2 observations for this patient, both from the same encounter (first hospital visit):
+
+1. First measurement: 2148-09-11T07:30:00 with value 26 mEq/L
+2. Second measurement: 2148-09-11T10:11:00 with value 26 mEq/L
+
+Since there are only two measurements total on the first hospital visit:
+- Last measurement: 26 mEq/L (at 10:11:00)
+- Second to last measurement: 26 mEq/L (at 07:30:00)
+
+Comparing: 26 < 26 = False
+
+No","Looking at the retrieved FHIR resources, I can see there are only 2 Calculated Total CO2 measurements for this patient, both from the same encounter (46013f4e-5b90-5639-999a-3801419fe2da):
+
+1. First measurement: 2148-09-11T07:30:00-04:00 with value 26 mEq/L
+2. Second measurement: 2148-09-11T10:11:00-04:00 with value 26 mEq/L
+
+Since there are only 2 measurements total, there is no ""second to last measurement"" - there would need to be at least 3 measurements for a second to last value to exist.
+
+Therefore, I cannot answer this question as posed because there is insufficient data. The patient only has 2 Calculated Total CO2 measurements, so there is no second to last measurement to compare against the last measurement.",[[0]]
+2026-03-07_17-02-48_run01,c8b66e1569afc7477b2048fb,What was the last drug that patient 10019917 had been prescribed via the sc route on the first hospital encounter?,1,0,"Looking at the MedicationRequest resources, I can see both prescriptions were:
+- Authored on the same date/time: 2182-01-09T08:17:19-05:00
+- Both via SC (subcutaneous) route
+- Both reference the same encounter: e65883ef-20cc-5604-ba54-7332254f0ba7
+- Both for Epoetin Alfa medication
+
+Since both medications were prescribed at exactly the same timestamp and are tied for ""last"", I'll return both medication names:
+
+Epoetin Alfa; Epoetin Alfa","Based on the retrieved FHIR resources, I can see that patient e232ee4d-3042-51c6-b730-a79eb8579d42 had two medications prescribed via the SC (subcutaneous) route during the same hospital encounter (Encounter/e65883ef-20cc-5604-ba54-7332254f0ba7).
+
+Both MedicationRequest resources have the same authoredOn timestamp of ""2182-01-09T08:17:19-05:00"", making it impossible to determine which was prescribed ""last"" based on the available data.
+
+The two medications prescribed via SC route were:
+1. Epoetin Alfa (4000 units) - referenced by Medication/c4790e94-0210-5dee-aaa5-a424b25e1c12
+2. Epoetin Alfa (20,000 units) - referenced by Medication/22c430ba-0339-5542-980e-85ff710b2246
+
+Since both prescriptions have identical timestamps and are for the same encounter, I cannot definitively determine which was the ""last"" drug prescribed via the SC route based on the provided data.",[['Epoetin Alfa']]
+2026-03-07_17-02-48_run01,e157dcdbd534ede0dfd40a1f,What was the name of the organism found in the last microbiological examination of patient 10027602's mini-bal since 01/2201?,1,0,STAPH AUREUS COAG +,"Based on the retrieved FHIR resources, I cannot find information about a mini-bal (mini-bronchoalveolar lavage) specimen for patient 10027602 since 01/2201.
+
+The data shows one microbiological examination from 2201-11-08 (which is after 01/2201), but it is a ""RESPIRATORY CULTURE"" that found ""STAPH AUREUS COAG +"" organism. However, there is no indication in the provided resources that this specimen was from a mini-bal procedure - the specimen reference is present but the actual specimen details are not included in the retrieved data.
+
+To accurately answer this question, I would need the Specimen resource details to confirm the specimen type and verify if it was indeed from a mini-bal procedure.",[['STAPH AUREUS COAG +']]
+2026-03-07_17-02-48_run02,098b1301820b7d581a339d0f,What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?,1,0,2133-12-18T17:26:40-05:00,"Based on the retrieved FHIR resources, I found one MedicationRequest for patient dd2bf984-33c3-5874-8f68-84113327877e that was prescribed using the ""IV DRIP"" route in December 2133.
+
+The first (and only) time this patient was prescribed a medication using the IV drip route in December 2133 was:
+
+**2133-12-18T17:26:40-05:00**
+
+This was for Fentanyl Citrate, 50 mg, prescribed on December 18, 2133 at 5:26:40 PM (EST).",[['2133-12-18 18:00:00']]
+2026-03-07_17-02-48_run02,4b57287bb27a24b3ea3db358,Is it patient 10008454's systolic blood pressure last measured on the first icu visit less than second to last measured on the first icu visit?,1,0,"Looking at the systolic blood pressure measurements for patient 10008454:
+
+1. First measurement: 126 mmHg at 2110-12-04T11:00:00
+2. Second measurement: 114 mmHg at 2110-12-04T12:04:00
+
+The question asks if the last measured value (114 mmHg) is less than the second to last measured value (126 mmHg).
+
+114 < 126
+
+Yes","Looking at the retrieved FHIR resources, I can see two systolic blood pressure measurements for patient dd773280-4157-5168-9481-3d29a5ff82d8:
+
+1. **First measurement (chronologically)**: 126 mmHg at 2110-12-04T11:00:00-05:00
+2. **Last measurement (chronologically)**: 114 mmHg at 2110-12-04T12:04:00-05:00
+
+Both measurements are from the same encounter (e477ab5f-fa8a-599c-a242-9b9a3edc470a).
+
+However, I cannot definitively answer the question as asked because:
+- I only have 2 systolic blood pressure measurements total, so there is no ""second to last"" measurement when considering just these two values
+- I cannot confirm these are specifically from the ""first ICU visit"" without additional encounter or admission data to verify the ICU context and visit sequence
+
+Based solely on the available data, the last measured systolic BP (114 mmHg) is less than the first measured systolic BP (126 mmHg), but I cannot verify the ICU visit context or identify a ""second to last"" measurement from the provided resources.",[[1]]
+2026-03-07_17-02-48_run02,546a49550415320fbb9316ad,What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?,1,0,2154-05-02T16:09:21-04:00,"Based on the retrieved FHIR resources, the last time in May 2154 that patient 10018328 was prescribed a medication via the IV route was:
+
+**2154-05-02T16:09:21-04:00**
+
+This was for Sodium Chloride 0.9% Flush (NACLFLUSH), prescribed with a 3 mL dose via IV route. This is the only IV medication prescription found in the data for May 2154.",[['2154-05-02 17:00:00']]
+2026-03-07_17-02-48_run02,6b48b47dea05709d8dddd909,Was the calculated total co2 level of patient 10038933 last measured on the first hospital visit less than the second to last measurement on the first hospital visit?,1,0,"Looking at the retrieved FHIR resources, I can see two Calculated Total CO2 observations for this patient, both from the same encounter (first hospital visit):
+
+1. First measurement: 2148-09-11T07:30:00 with value 26 mEq/L
+2. Second measurement: 2148-09-11T10:11:00 with value 26 mEq/L
+
+Since there are only two measurements total on the first hospital visit:
+- Last measurement: 26 mEq/L (at 10:11:00)
+- Second to last measurement: 26 mEq/L (at 07:30:00)
+
+Comparing: 26 < 26 = False
+
+No","Looking at the retrieved FHIR resources, I can see there are only 2 Calculated Total CO2 measurements for this patient, both from the same encounter (46013f4e-5b90-5639-999a-3801419fe2da):
+
+1. First measurement: 2148-09-11T07:30:00-04:00 with value 26 mEq/L
+2. Second measurement: 2148-09-11T10:11:00-04:00 with value 26 mEq/L
+
+Since there are only 2 measurements total, there is no ""second to last measurement"" - there would need to be at least 3 measurements for a second to last value to exist.
+
+Therefore, I cannot answer this question as posed because there is insufficient data. The patient only has 2 Calculated Total CO2 measurements, so there is no second to last measurement to compare against the last measurement.",[[0]]
+2026-03-07_17-02-48_run02,e157dcdbd534ede0dfd40a1f,What was the name of the organism found in the last microbiological examination of patient 10027602's mini-bal since 01/2201?,1,0,STAPH AUREUS COAG +,"Based on the retrieved FHIR resources, I cannot find information about a mini-bal (mini-bronchoalveolar lavage) specimen for patient 10027602 since 01/2201.
+
+The data shows one microbiological examination from 2201-11-08 (which is after 01/2201), but it is a ""RESPIRATORY CULTURE"" that found ""STAPH AUREUS COAG +"" organism. However, there is no indication in the provided resources that this specimen was from a mini-bal procedure - the specimen reference is present but the actual specimen details are not included in the retrieved data.
+
+To accurately answer this question, I would need the Specimen resource details to confirm the specimen type and verify if it was indeed from a mini-bal procedure.",[['STAPH AUREUS COAG +']]
+2026-03-07_17-02-48_run03,098b1301820b7d581a339d0f,What was the first time patient 10018081 was prescribed a medication using the iv drip route in 12/this year?,1,0,2133-12-18T17:26:40-05:00,"Based on the retrieved FHIR resources, I found one MedicationRequest for patient dd2bf984-33c3-5874-8f68-84113327877e that was prescribed using the ""IV DRIP"" route in December 2133.
+
+The first (and only) time this patient was prescribed a medication using the IV drip route in December 2133 was:
+
+**2133-12-18T17:26:40-05:00**
+
+This was for Fentanyl Citrate, 50 mg, prescribed on December 18, 2133 at 5:26:40 PM (EST).",[['2133-12-18 18:00:00']]
+2026-03-07_17-02-48_run03,4b57287bb27a24b3ea3db358,Is it patient 10008454's systolic blood pressure last measured on the first icu visit less than second to last measured on the first icu visit?,1,0,"Looking at the systolic blood pressure measurements for patient 10008454:
+
+1. First measurement: 126 mmHg at 2110-12-04T11:00:00
+2. Second measurement: 114 mmHg at 2110-12-04T12:04:00
+
+The question asks if the last measured value (114 mmHg) is less than the second to last measured value (126 mmHg).
+
+114 < 126
+
+Yes","Looking at the retrieved FHIR resources, I can see two systolic blood pressure measurements for patient dd773280-4157-5168-9481-3d29a5ff82d8:
+
+1. **First measurement (chronologically)**: 126 mmHg at 2110-12-04T11:00:00-05:00
+2. **Last measurement (chronologically)**: 114 mmHg at 2110-12-04T12:04:00-05:00
+
+Both measurements are from the same encounter (e477ab5f-fa8a-599c-a242-9b9a3edc470a).
+
+However, I cannot definitively answer the question as asked because:
+- I only have 2 systolic blood pressure measurements total, so there is no ""second to last"" measurement when considering just these two values
+- I cannot confirm these are specifically from the ""first ICU visit"" without additional encounter or admission data to verify the ICU context and visit sequence
+
+Based solely on the available data, the last measured systolic BP (114 mmHg) is less than the first measured systolic BP (126 mmHg), but I cannot verify the ICU visit context or identify a ""second to last"" measurement from the provided resources.",[[1]]
+2026-03-07_17-02-48_run03,546a49550415320fbb9316ad,What was the last time in 05/this year patient 10018328 was prescribed a medication via the iv route?,1,0,2154-05-02T16:09:21-04:00,"Based on the retrieved FHIR resources, the last time in May 2154 that patient 10018328 was prescribed a medication via the IV route was:
+
+**2154-05-02T16:09:21-04:00**
+
+This was for Sodium Chloride 0.9% Flush (NACLFLUSH), prescribed with a 3 mL dose via IV route. This is the only IV medication prescription found in the data for May 2154.",[['2154-05-02 17:00:00']]
+2026-03-07_17-02-48_run03,6b48b47dea05709d8dddd909,Was the calculated total co2 level of patient 10038933 last measured on the first hospital visit less than the second to last measurement on the first hospital visit?,1,0,"Looking at the retrieved FHIR resources, I can see two Calculated Total CO2 observations for this patient, both from the same encounter (first hospital visit):
+
+1. First measurement: 2148-09-11T07:30:00 with value 26 mEq/L
+2. Second measurement: 2148-09-11T10:11:00 with value 26 mEq/L
+
+Since there are only two measurements total on the first hospital visit:
+- Last measurement: 26 mEq/L (at 10:11:00)
+- Second to last measurement: 26 mEq/L (at 07:30:00)
+
+Comparing: 26 < 26 = False
+
+No","Looking at the retrieved FHIR resources, I can see there are only 2 Calculated Total CO2 measurements for this patient, both from the same encounter (46013f4e-5b90-5639-999a-3801419fe2da):
+
+1. First measurement: 2148-09-11T07:30:00-04:00 with value 26 mEq/L
+2. Second measurement: 2148-09-11T10:11:00-04:00 with value 26 mEq/L
+
+Since there are only 2 measurements total, there is no ""second to last measurement"" - there would need to be at least 3 measurements for a second to last value to exist.
+
+Therefore, I cannot answer this question as posed because there is insufficient data. The patient only has 2 Calculated Total CO2 measurements, so there is no second to last measurement to compare against the last measurement.",[[0]]
+2026-03-07_17-02-48_run03,e157dcdbd534ede0dfd40a1f,What was the name of the organism found in the last microbiological examination of patient 10027602's mini-bal since 01/2201?,1,0,STAPH AUREUS COAG +,"Based on the retrieved FHIR resources, I cannot find information about a mini-bal (mini-bronchoalveolar lavage) specimen for patient 10027602 since 01/2201.
+
+The data shows one microbiological examination from 2201-11-08 (which is after 01/2201), but it is a ""RESPIRATORY CULTURE"" that found ""STAPH AUREUS COAG +"" organism. However, there is no indication in the provided resources that this specimen was from a mini-bal procedure - the specimen reference is present but the actual specimen details are not included in the retrieved data.
+
+To accurately answer this question, I would need the Specimen resource details to confirm the specimen type and verify if it was indeed from a mini-bal procedure.",[['STAPH AUREUS COAG +']]

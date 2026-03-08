@@ -1,0 +1,27 @@
+{
+    "id": "492d9284-9080-450d-948c-88706c2a43c6",
+    "started_at": "2026-03-07T14:08:49.087826",
+    "finished_at": "2026-03-07T14:09:00.098124",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 1,
+        "evals": {
+            "oracle__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "reward_stats": {},
+                "exception_stats": {
+                    "ValueError": [
+                        "fhir-qa-000f58d3abb4ad76b2ebc35c__GdjDZcx"
+                    ]
+                }
+            }
+        }
+    }
+}
