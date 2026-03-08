@@ -79977,10 +79977,15 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Procedure": [
+        "48fefaea-b7b7-5b78-a640-56e13678dae0",
+        "12fc066e-2a8f-5f80-adf1-9ed097551b39"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "train",
@@ -80001,10 +80006,14 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Observation": [
+        "20ddba25-3680-5a17-9b17-d4bca7d08225"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "train",
@@ -80025,10 +80034,14 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Observation": [
+        "19f910c7-d722-560c-b9cd-cd6e454c9a16"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "train",
@@ -80063,10 +80076,28 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Observation": [
+        "a52396e2-5822-5a43-b005-0e758ec69174",
+        "2d9f1005-5a82-5481-b749-b68dfac291a2",
+        "efd65e5c-b7d8-5c5c-abb3-1de3131da41f",
+        "1140ae38-78a7-5811-858a-dc987bd18df5",
+        "00005df8-22ba-562b-a35c-d7526b37e6e0",
+        "775b8102-b632-5533-b65c-0e32f60e6bcc",
+        "1a5be840-4408-5e02-b093-0343b106687b",
+        "aff610cd-24fd-5113-a068-475272d3dbee",
+        "7e50e228-d70f-5827-ac48-b9a5091867e9",
+        "ea055261-f5c3-50fa-8252-d69dcdb0d83d",
+        "05ae087d-1bbc-591d-bb59-6f8d2f03cef5",
+        "42bf5d49-5ab4-5def-804f-60e88e8ecb8b",
+        "e32b8e0c-492d-5037-b0c7-072dd1066cae",
+        "05881ee5-07f3-5b5d-844b-191d951e1846",
+        "3fb70985-b33b-5301-b4a9-65d91f30c237"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "test",
@@ -80087,10 +80118,14 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Observation": [
+        "49d3f12c-dee5-5eb4-9eac-18674e09b59a"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "train",
@@ -80111,10 +80146,14 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Observation": [
+        "6254cedb-ee1a-56ce-8fdd-cb9e7cd53787"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "valid",
@@ -80141,10 +80180,20 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Medication": [
+        "f282d279-a0ed-587c-ba07-53ad9916436b",
+        "61460ba3-d644-52e2-96c8-1908ac0e0b24",
+        "ee294c44-0135-5224-a4a4-eefb11f51669"
+      ],
+      "MedicationRequest": [
+        "7c73b3cf-4a68-5410-bf5b-eea45ab749e5",
+        "f5edfb09-25d7-5288-8c5d-c401a2faec6b"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "train",
@@ -80165,10 +80214,14 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Observation": [
+        "0705a99f-2dc6-5355-a4fd-b2c95797317d"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "train",
@@ -80192,10 +80245,17 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Medication": [
+        "ea10d6c3-442d-54dc-8958-95a15d9bf095"
+      ],
+      "MedicationRequest": [
+        "a5539098-fa7f-5514-9dd1-5daab365f0f5"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "train",
@@ -80216,10 +80276,14 @@
       ]
     },
     "agent_answer": null,
-    "agent_fhir_resources": null,
-    "trace": null,
+    "agent_fhir_resources": {
+      "Observation": [
+        "a845885d-7785-5192-bb43-e50938aea2f8"
+      ]
+    },
+    "trace": [],
     "usage": null,
-    "error": null
+    "error": "Max retries exceeded: litellm.InternalServerError: AnthropicException - 403 Forbidden. Handle with `litellm.InternalServerError`."
   },
   {
     "split": "test",
